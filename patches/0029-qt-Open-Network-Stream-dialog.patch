@@ -1,0 +1,514 @@
+From ecd228657a32c690467d34a9e3c43c90c8a7509f Mon Sep 17 00:00:00 2001
+From: Mitch Johnston <mitch.johnston25@gmail.com>
+Date: Mon, 30 Nov 2026 22:16:14 +1030
+Subject: [PATCH] qt: Open Network Stream dialog
+
+Open Network Stream is now the design's dialog instead of the network tab of the Open Media dialog: one or more links, one per line, played from the queue, with an optional playlist name that also keeps them in the media library as that playlist (links are added as streams unless the library already knows them). Save stays disabled until there is a link. The side panel's Add Network Stream row and VLC's menu entry both open it.
+---
+ modules/gui/qt/Makefile.am                    |   1 +
+ .../dialogs/qml/NetworkStreamDialog.qml       | 327 ++++++++++++++++++
+ modules/gui/qt/dialogs/dialogs_provider.cpp   |   5 +
+ modules/gui/qt/dialogs/dialogs_provider.hpp   |   2 +
+ .../qt/dialogs/preferences/vlc_settings.cpp   |  34 ++
+ .../qt/dialogs/preferences/vlc_settings.hpp   |   4 +
+ .../qt/maininterface/qml/MainInterface.qml    |  29 ++
+ modules/gui/qt/meson.build                    |   1 +
+ 8 files changed, 403 insertions(+)
+ create mode 100644 modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml
+
+diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
+index 61955cf..348403e 100644
+--- a/modules/gui/qt/Makefile.am
++++ b/modules/gui/qt/Makefile.am
+@@ -1077,6 +1077,7 @@ libqml_module_dialogs_a_QML = \
+ 	dialogs/dialogs/qml/SettingsPages.qml \
+ 	dialogs/dialogs/qml/SettingsRow.qml \
+ 	dialogs/dialogs/qml/HotkeysWindow.qml \
++	dialogs/dialogs/qml/NetworkStreamDialog.qml \
+ 	dialogs/dialogs/qml/Onboarding.qml \
+ 	dialogs/dialogs/qml/SettingsWindow.qml \
+ 	dialogs/dialogs/qml/WindowDialog.qml \
+diff --git a/modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml
+new file mode 100644
+index 0000000..318d115
+--- /dev/null
++++ b/modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml
+@@ -0,0 +1,327 @@
++/*****************************************************************************
++ * Copyright (C) 2026 VLC authors and VideoLAN
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 2 of the License, or
++ * ( at your option ) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
++ *****************************************************************************/
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Templates as T
++
++import VLC.MainInterface
++import VLC.Style
++import VLC.Widgets as Widgets
++import VLC.Playlist
++import VLC.Dialogs
++
++// Juxtopposed: Open Network Stream (Figma "Open network stream"): one or more
++// links, one per line, played from the queue; with a playlist name they are
++// also kept in the library as that playlist. It replaces the network tab of
++// VLC's Open Media dialog.
++FocusScope {
++    id: root
++
++    signal closed()
++
++    readonly property var urls: urlInput.text.split(/\r?\n/).map((u) => u.trim()).filter((u) => u.length > 0)
++
++    function save() {
++        if (urls.length === 0)
++            return
++        MainPlaylistController.append(urls, true)
++        const name = nameInput.text.trim()
++        if (name.length > 0)
++            VLCSettings.saveStreamPlaylist(name, urls)
++        root.closed()
++    }
++
++    focus: true
++
++    Keys.onEscapePressed: root.closed()
++
++    Component.onCompleted: urlInput.forceActiveFocus()
++
++    ColorContext { id: viewTheme; colorSet: ColorContext.View }
++    ColorContext { id: theme; colorSet: ColorContext.Window }
++    ColorContext { id: accentTheme; colorSet: ColorContext.ButtonAccent }
++
++    // the window behind, dimmed; a click outside the dialog closes it
++    Rectangle {
++        anchors.fill: parent
++        color: Qt.rgba(0, 0, 0, 0.6)
++
++        MouseArea {
++            anchors.fill: parent
++            acceptedButtons: Qt.AllButtons
++            onWheel: (wheel) => wheel.accepted = true
++            onClicked: root.closed()
++        }
++    }
++
++    Rectangle {
++        id: card
++
++        anchors.centerIn: parent
++        width: Math.min(VLCStyle.dp(1048, VLCStyle.scale), parent.width - VLCStyle.dp(32, VLCStyle.scale))
++        height: Math.min(VLCStyle.dp(631, VLCStyle.scale), parent.height - VLCStyle.dp(32, VLCStyle.scale))
++
++        radius: VLCStyle.dp(8, VLCStyle.scale)
++        color: VLCStyle.palette.juxtBgA4
++        clip: true
++
++        // keep clicks on the card from closing it
++        MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
++
++        readonly property real pad: VLCStyle.dp(20, VLCStyle.scale)
++
++        // Title bar
++        Rectangle {
++            id: titleBar
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.top: parent.top
++            height: VLCStyle.dp(48, VLCStyle.scale)
++            radius: card.radius
++            color: VLCStyle.palette.juxtBgB2
++
++            // square lower corners
++            Rectangle {
++                anchors.left: parent.left
++                anchors.right: parent.right
++                anchors.bottom: parent.bottom
++                height: parent.radius
++                color: parent.color
++            }
++
++            T.Label {
++                anchors.left: parent.left
++                anchors.leftMargin: card.pad
++                anchors.verticalCenter: parent.verticalCenter
++                text: qsTr("Open Network Stream")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_large
++            }
++
++            Widgets.IconToolButton {
++                anchors.right: parent.right
++                anchors.rightMargin: VLCStyle.dp(8, VLCStyle.scale)
++                anchors.verticalCenter: parent.verticalCenter
++                text: VLCIcons.close
++                description: qsTr("Close")
++                font.pixelSize: VLCStyle.icon_normal
++                onClicked: root.closed()
++            }
++        }
++
++        ColumnLayout {
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.top: titleBar.bottom
++            anchors.bottom: buttons.top
++            anchors.margins: card.pad
++            anchors.topMargin: VLCStyle.dp(24, VLCStyle.scale)
++            anchors.bottomMargin: VLCStyle.dp(24, VLCStyle.scale)
++
++            spacing: VLCStyle.dp(8, VLCStyle.scale)
++
++            T.Label {
++                text: qsTr("Network URL")
++                color: viewTheme.fg.primary
++                font.pixelSize: VLCStyle.fontSize_xlarge
++            }
++
++            T.Label {
++                text: qsTr("You can enter multiple links to load.")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_normal
++            }
++
++            Field {
++                Layout.fillWidth: true
++                Layout.fillHeight: true
++                Layout.topMargin: VLCStyle.dp(16, VLCStyle.scale)
++                Layout.minimumHeight: VLCStyle.dp(80, VLCStyle.scale)
++
++                placeholder: qsTr("e.g., https://www.example.com/stream.avi")
++                empty: urlInput.length === 0
++
++                Flickable {
++                    id: urlFlick
++
++                    anchors.fill: parent
++                    anchors.margins: VLCStyle.dp(12, VLCStyle.scale)
++                    contentWidth: width
++                    contentHeight: urlInput.implicitHeight
++                    clip: true
++                    boundsBehavior: Flickable.StopAtBounds
++
++                    TextEdit {
++                        id: urlInput
++
++                        width: urlFlick.width
++                        wrapMode: TextEdit.WrapAnywhere
++                        selectByMouse: true
++                        color: viewTheme.fg.primary
++                        font.pixelSize: VLCStyle.fontSize_large
++
++                        Accessible.role: Accessible.EditableText
++                        Accessible.name: qsTr("Network URL")
++
++                        // keep the line being typed in view
++                        onCursorRectangleChanged: {
++                            if (cursorRectangle.y < urlFlick.contentY)
++                                urlFlick.contentY = cursorRectangle.y
++                            else if (cursorRectangle.y + cursorRectangle.height > urlFlick.contentY + urlFlick.height)
++                                urlFlick.contentY = cursorRectangle.y + cursorRectangle.height - urlFlick.height
++                        }
++
++                        KeyNavigation.tab: nameInput
++                    }
++                }
++            }
++
++            Rectangle {
++                Layout.fillWidth: true
++                Layout.topMargin: VLCStyle.dp(12, VLCStyle.scale)
++                Layout.bottomMargin: VLCStyle.dp(12, VLCStyle.scale)
++                implicitHeight: VLCStyle.border
++                color: VLCStyle.palette.juxtDividerDim
++            }
++
++            T.Label {
++                text: qsTr("Playlist Name") + " <font color=\"" + theme.fg.secondary + "\">" + qsTr("(optional)") + "</font>"
++                textFormat: Text.StyledText
++                color: viewTheme.fg.primary
++                font.pixelSize: VLCStyle.fontSize_xlarge
++            }
++
++            T.Label {
++                text: qsTr("The playlist will be saved and displayed with this title.")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_normal
++            }
++
++            Field {
++                Layout.fillWidth: true
++                Layout.topMargin: VLCStyle.dp(16, VLCStyle.scale)
++                implicitHeight: VLCStyle.dp(34, VLCStyle.scale)
++
++                visible: MainCtx.mediaLibraryAvailable
++                placeholder: qsTr("e.g., Favorite TV Channels")
++                empty: nameInput.length === 0
++
++                TextInput {
++                    id: nameInput
++
++                    anchors.fill: parent
++                    anchors.leftMargin: VLCStyle.dp(12, VLCStyle.scale)
++                    anchors.rightMargin: VLCStyle.dp(12, VLCStyle.scale)
++                    verticalAlignment: TextInput.AlignVCenter
++                    clip: true
++                    selectByMouse: true
++                    color: viewTheme.fg.primary
++                    font.pixelSize: VLCStyle.fontSize_large
++
++                    Accessible.name: qsTr("Playlist name")
++
++                    onAccepted: root.save()
++                    KeyNavigation.tab: saveButton
++                }
++            }
++        }
++
++        Item {
++            id: buttons
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.bottom: parent.bottom
++            anchors.margins: card.pad
++            height: VLCStyle.dp(32, VLCStyle.scale)
++
++            DialogButton {
++                anchors.left: parent.left
++                text: qsTr("Cancel")
++                onClicked: root.closed()
++            }
++
++            DialogButton {
++                id: saveButton
++
++                anchors.right: parent.right
++                text: qsTr("Save")
++                accent: true
++                enabled: root.urls.length > 0
++                onClicked: root.save()
++            }
++        }
++    }
++
++    // A dark field with its placeholder, as in the design
++    component Field: Rectangle {
++        id: field
++
++        property string placeholder
++        property bool empty: true
++
++        radius: VLCStyle.dp(4, VLCStyle.scale)
++        color: VLCStyle.palette.juxtBgB2
++
++        T.Label {
++            anchors.left: parent.left
++            anchors.top: parent.top
++            anchors.leftMargin: VLCStyle.dp(12, VLCStyle.scale)
++            anchors.topMargin: (field.height < VLCStyle.dp(48, VLCStyle.scale))
++                               ? (field.height - height) / 2 : VLCStyle.dp(12, VLCStyle.scale)
++            visible: field.empty
++            text: field.placeholder
++            color: VLCStyle.palette.juxtFgA4
++            font.pixelSize: VLCStyle.fontSize_large
++        }
++    }
++
++    component DialogButton: T.AbstractButton {
++        id: button
++
++        property bool accent: false
++
++        ColorContext { id: btView; colorSet: ColorContext.View }
++        ColorContext { id: btAccent; colorSet: ColorContext.ButtonAccent }
++
++        implicitWidth: Math.max(VLCStyle.dp(94, VLCStyle.scale), buttonLabel.implicitWidth + VLCStyle.dp(32, VLCStyle.scale))
++        implicitHeight: VLCStyle.dp(32, VLCStyle.scale)
++
++        background: Rectangle {
++            radius: VLCStyle.dp(4, VLCStyle.scale)
++            color: (button.accent && button.enabled) ? btAccent.bg.primary
++                                                     : (button.enabled ? VLCStyle.palette.juxtBgA3
++                                                                       : VLCStyle.palette.darkGrey200)
++            opacity: button.hovered ? 0.85 : 1.0
++        }
++
++        contentItem: T.Label {
++            id: buttonLabel
++
++            horizontalAlignment: Text.AlignHCenter
++            verticalAlignment: Text.AlignVCenter
++            text: button.text
++            color: (button.accent && button.enabled) ? btAccent.fg.primary
++                                                     : (button.enabled ? btView.fg.secondary
++                                                                       : VLCStyle.palette.juxtFgA4)
++            font.pixelSize: VLCStyle.fontSize_large
++            font.weight: Font.DemiBold
++        }
++    }
++}
+diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
+index 282dae5..0cb6313 100644
+--- a/modules/gui/qt/dialogs/dialogs_provider.cpp
++++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
+@@ -673,6 +673,11 @@ void DialogsProvider::openDiscDialog()
+ }
+ void DialogsProvider::openNetDialog()
+ {
++    if (isSignalConnected(QMetaMethod::fromSignal(&DialogsProvider::networkStreamRequested)))
++    {
++        emit networkStreamRequested();
++        return;
++    }
+     openDialog( OpenDialog::OPEN_NETWORK_TAB );
+ }
+ void DialogsProvider::openCaptureDialog()
+diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
+index fea8342..ceb11dc 100644
+--- a/modules/gui/qt/dialogs/dialogs_provider.hpp
++++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
+@@ -315,6 +315,8 @@ signals:
+     void hotkeysRequested();
+     // Juxtopposed: the first run is the QML onboarding when it is listening
+     void onboardingRequested();
++    // Juxtopposed: Open Network Stream is the QML dialog when it is listening
++    void networkStreamRequested();
+ #ifdef UPDATE_CHECK
+     void updateDialogVisibleChanged();
+ #endif
+diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
+index efb5b48..84f844e 100644
+--- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
++++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
+@@ -26,6 +26,8 @@
+ #include "util/vlchotkeyconverter.hpp"
+ #include "player/player_controller.hpp"
+ #include "dialogs/extensions/extensions_manager.hpp"
++#include "maininterface/mainctx.hpp"
++#include "medialibrary/medialib.hpp"
+ #include "../../../../audio_filter/equalizer_presets.h"
+ 
+ #include <QDesktopServices>
+@@ -335,6 +337,38 @@ void VLCSettings::finishOnboarding(const QString &mediaFolder)
+     save();
+ }
+ 
++void VLCSettings::saveStreamPlaylist(const QString &name, const QStringList &urls)
++{
++    MediaLib *ml = m_intf->p_mi ? m_intf->p_mi->getMediaLibrary() : nullptr;
++    if (!ml || name.trimmed().isEmpty() || urls.isEmpty())
++        return;
++
++    const QByteArray title = name.trimmed().toUtf8();
++    ml->runOnMLThread(this, [title, urls](vlc_medialibrary_t *p_ml) {
++        vlc_ml_playlist_t *playlist = vlc_ml_playlist_create(p_ml, title.constData());
++        if (!playlist)
++            return;
++
++        std::vector<int64_t> ids;
++        for (const QString &url : urls)
++        {
++            const QByteArray mrl = url.toUtf8();
++            // a link already known (as a stream or a file) is reused
++            vlc_ml_media_t *media = vlc_ml_get_media_by_mrl(p_ml, mrl.constData());
++            if (!media)
++                media = vlc_ml_new_stream(p_ml, mrl.constData());
++            if (media)
++            {
++                ids.push_back(media->i_id);
++                vlc_ml_media_release(media);
++            }
++        }
++        if (!ids.empty())
++            vlc_ml_playlist_append(p_ml, playlist->i_id, ids.data(), ids.size());
++        vlc_ml_playlist_release(playlist);
++    });
++}
++
+ QString VLCSettings::addLibraryFolder()
+ {
+     vlc_medialibrary_t *ml = vlc_ml_instance_get(m_intf);
+diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
+index 3c9109e..1ff53b0 100644
+--- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
++++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
+@@ -64,6 +64,10 @@ public:
+     Q_INVOKABLE QString chooseFolder(const QString &start);
+     Q_INVOKABLE void finishOnboarding(const QString &mediaFolder);
+ 
++    // Open Network Stream: keeps the links in the media library as a playlist
++    // with that name (in the background)
++    Q_INVOKABLE void saveStreamPlaylist(const QString &name, const QStringList &urls);
++
+     // Every hotkey action: [{ name: "key-...", text, value, globalValue }]
+     Q_INVOKABLE QVariantList hotkeys() const;
+ 
+diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
+index 2847f39..2400fc1 100644
+--- a/modules/gui/qt/maininterface/qml/MainInterface.qml
++++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
+@@ -364,6 +364,35 @@ Item {
+             }
+         }
+ 
++        // Juxtopposed: Open Network Stream
++        Loader {
++            id: networkStreamLoader
++
++            anchors.fill: parent
++            z: 11
++
++            active: false
++            focus: active
++            source: "qrc:///qt/qml/VLC/Dialogs/NetworkStreamDialog.qml"
++
++            Connections {
++                target: DialogsProvider
++                function onNetworkStreamRequested() {
++                    networkStreamLoader.active = true
++                    networkStreamLoader.forceActiveFocus()
++                }
++            }
++
++            Connections {
++                target: networkStreamLoader.item
++                ignoreUnknownSignals: true
++                function onClosed() {
++                    networkStreamLoader.active = false
++                    viewLoader.forceActiveFocus()
++                }
++            }
++        }
++
+         // Juxtopposed: the first run, above everything else
+         Loader {
+             id: onboardingLoader
+diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
+index c0bad9c..fe44428 100644
+--- a/modules/gui/qt/meson.build
++++ b/modules/gui/qt/meson.build
+@@ -618,6 +618,7 @@ qml_modules += {
+         'dialogs/dialogs/qml/SettingsPages.qml',
+         'dialogs/dialogs/qml/SettingsRow.qml',
+         'dialogs/dialogs/qml/HotkeysWindow.qml',
++        'dialogs/dialogs/qml/NetworkStreamDialog.qml',
+         'dialogs/dialogs/qml/Onboarding.qml',
+         'dialogs/dialogs/qml/SettingsWindow.qml',
+         'dialogs/dialogs/qml/WindowDialog.qml',
+-- 
+2.45.0.windows.1
+
