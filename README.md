@@ -98,7 +98,9 @@ wizard: welcome with a media folder for the library, theme and accent color,
 and the basic keyboard shortcuts as keycaps (read from VLC's actual hotkeys).
 Open Network Stream dialog in place of the Open Media network tab: several
 links at once, played from the queue, and kept as a library playlist when
-given a name.
+given a name. New Playlist dialog (name, files picked or dropped into the box),
+opened by the side panel's Create playlist; the design's playlist thumbnail is
+left out, as VLC's media library cannot set one.
 
 Fixes to VLC itself: choice lists (such as the audio stereo mode) keep their
 labels when the audio output restarts, instead of showing raw values like "1";
@@ -110,5 +112,5 @@ setting is not possible since VLC 4 always follows the Windows display
 language),
 subtitle presets and timeline, menu entries VLC has no action for
 (Favorite and Export Playlist for playlists, Go to Source, Add/Edit Subtitle
-and Audio Tracks, Resync), the other dialogs (New Playlist, Add Subtitles to
-a folder or playlist), light theme, library icons.
+and Audio Tracks, Resync), the Add Subtitles dialog (to a file, folder or
+playlist), light theme, library icons.

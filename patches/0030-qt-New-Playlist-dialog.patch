@@ -1,0 +1,750 @@
+From 53bd286c743ae86939aa8a3ff3878c20ed30f9fb Mon Sep 17 00:00:00 2001
+From: Mitch Johnston <mitch.johnston25@gmail.com>
+Date: Sat, 5 Dec 2026 20:49:59 +1030
+Subject: [PATCH] qt: New Playlist dialog
+
+Create playlist in the side panel now opens the design's New Playlist dialog instead of an inline name field: a name and the files to put in the playlist, picked from the box or dropped into it, listed with a remove button each. Save creates the playlist in the media library and adds the files, as external media when they are outside the library folders. The design's playlist thumbnail is left out, since the media library has no way to set one. The dashed box is drawn with rectangles, as this Qt build has no Canvas.
+---
+ modules/gui/qt/Makefile.am                    |   1 +
+ .../dialogs/dialogs/qml/NewPlaylistDialog.qml | 445 ++++++++++++++++++
+ modules/gui/qt/dialogs/dialogs_provider.cpp   |   5 +
+ modules/gui/qt/dialogs/dialogs_provider.hpp   |   3 +
+ .../qt/dialogs/preferences/vlc_settings.cpp   |  32 +-
+ .../qt/dialogs/preferences/vlc_settings.hpp   |  10 +
+ .../qt/maininterface/qml/MainInterface.qml    |  29 ++
+ modules/gui/qt/meson.build                    |   1 +
+ .../gui/qt/player/qml/SidePanelLibrary.qml    |  71 +--
+ 9 files changed, 528 insertions(+), 69 deletions(-)
+ create mode 100644 modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml
+
+diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
+index 348403e..6d2fb83 100644
+--- a/modules/gui/qt/Makefile.am
++++ b/modules/gui/qt/Makefile.am
+@@ -1078,6 +1078,7 @@ libqml_module_dialogs_a_QML = \
+ 	dialogs/dialogs/qml/SettingsRow.qml \
+ 	dialogs/dialogs/qml/HotkeysWindow.qml \
+ 	dialogs/dialogs/qml/NetworkStreamDialog.qml \
++	dialogs/dialogs/qml/NewPlaylistDialog.qml \
+ 	dialogs/dialogs/qml/Onboarding.qml \
+ 	dialogs/dialogs/qml/SettingsWindow.qml \
+ 	dialogs/dialogs/qml/WindowDialog.qml \
+diff --git a/modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml
+new file mode 100644
+index 0000000..c612898
+--- /dev/null
++++ b/modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml
+@@ -0,0 +1,445 @@
++/*****************************************************************************
++ * Copyright (C) 2026 VLC authors and VideoLAN
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 2 of the License, or
++ * ( at your option ) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
++ *****************************************************************************/
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Templates as T
++
++import VLC.MainInterface
++import VLC.Style
++import VLC.Widgets as Widgets
++import VLC.Dialogs
++
++// Juxtopposed: New Playlist (Figma "new playlist"): a name and the files to put
++// in it, picked or dropped into the box. The design's thumbnail is left out:
++// VLC's media library has no way to set a playlist's artwork.
++FocusScope {
++    id: root
++
++    signal closed()
++
++    // file URLs, in the order they were added
++    property var files: []
++
++    readonly property bool canSave: nameInput.text.trim().length > 0
++
++    function addFiles(urls) {
++        const known = new Set(files)
++        const added = urls.map((u) => String(u)).filter((u) => u.length > 0 && !known.has(u))
++        if (added.length > 0)
++            files = files.concat(added)
++    }
++
++    function fileName(url) {
++        const path = decodeURIComponent(String(url).replace(/^file:\/+/, ""))
++        return path.split(/[\\/]/).pop()
++    }
++
++    function save() {
++        if (!canSave)
++            return
++        VLCSettings.createPlaylist(nameInput.text.trim(), files)
++        root.closed()
++    }
++
++    focus: true
++
++    Keys.onEscapePressed: root.closed()
++
++    Component.onCompleted: nameInput.forceActiveFocus()
++
++    ColorContext { id: viewTheme; colorSet: ColorContext.View }
++    ColorContext { id: theme; colorSet: ColorContext.Window }
++
++    Rectangle {
++        anchors.fill: parent
++        color: Qt.rgba(0, 0, 0, 0.6)
++
++        MouseArea {
++            anchors.fill: parent
++            acceptedButtons: Qt.AllButtons
++            onWheel: (wheel) => wheel.accepted = true
++            onClicked: root.closed()
++        }
++    }
++
++    Rectangle {
++        id: card
++
++        anchors.centerIn: parent
++        width: Math.min(VLCStyle.dp(713, VLCStyle.scale), parent.width - VLCStyle.dp(32, VLCStyle.scale))
++        height: Math.min(VLCStyle.dp(589, VLCStyle.scale), parent.height - VLCStyle.dp(32, VLCStyle.scale))
++
++        radius: VLCStyle.dp(8, VLCStyle.scale)
++        color: VLCStyle.palette.juxtBgA4
++        clip: true
++
++        MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
++
++        readonly property real pad: VLCStyle.dp(20, VLCStyle.scale)
++
++        Rectangle {
++            id: titleBar
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.top: parent.top
++            height: VLCStyle.dp(48, VLCStyle.scale)
++            radius: card.radius
++            color: VLCStyle.palette.juxtBgB2
++
++            Rectangle {
++                anchors.left: parent.left
++                anchors.right: parent.right
++                anchors.bottom: parent.bottom
++                height: parent.radius
++                color: parent.color
++            }
++
++            T.Label {
++                anchors.left: parent.left
++                anchors.leftMargin: card.pad
++                anchors.verticalCenter: parent.verticalCenter
++                text: qsTr("New Playlist")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_large
++            }
++
++            Widgets.IconToolButton {
++                anchors.right: parent.right
++                anchors.rightMargin: VLCStyle.dp(8, VLCStyle.scale)
++                anchors.verticalCenter: parent.verticalCenter
++                text: VLCIcons.close
++                description: qsTr("Close")
++                font.pixelSize: VLCStyle.icon_normal
++                onClicked: root.closed()
++            }
++        }
++
++        ColumnLayout {
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.top: titleBar.bottom
++            anchors.bottom: buttons.top
++            anchors.margins: card.pad
++            anchors.topMargin: VLCStyle.dp(24, VLCStyle.scale)
++            anchors.bottomMargin: VLCStyle.dp(24, VLCStyle.scale)
++
++            spacing: VLCStyle.dp(8, VLCStyle.scale)
++
++            T.Label {
++                text: qsTr("Playlist Details")
++                color: viewTheme.fg.primary
++                font.pixelSize: VLCStyle.fontSize_xlarge
++            }
++
++            T.Label {
++                Layout.fillWidth: true
++                text: qsTr("The playlist will be saved and displayed with this title.")
++                elide: Text.ElideRight
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_normal
++            }
++
++            Rectangle {
++                Layout.fillWidth: true
++                Layout.topMargin: VLCStyle.dp(16, VLCStyle.scale)
++                implicitHeight: VLCStyle.dp(34, VLCStyle.scale)
++                radius: VLCStyle.dp(4, VLCStyle.scale)
++                color: VLCStyle.palette.juxtBgB2
++
++                TextInput {
++                    id: nameInput
++
++                    anchors.fill: parent
++                    anchors.leftMargin: VLCStyle.dp(12, VLCStyle.scale)
++                    anchors.rightMargin: VLCStyle.dp(12, VLCStyle.scale)
++                    verticalAlignment: TextInput.AlignVCenter
++                    clip: true
++                    selectByMouse: true
++                    color: viewTheme.fg.primary
++                    font.pixelSize: VLCStyle.fontSize_large
++
++                    Accessible.name: qsTr("Playlist name")
++
++                    onAccepted: root.save()
++                }
++
++                T.Label {
++                    anchors.fill: nameInput
++                    verticalAlignment: Text.AlignVCenter
++                    visible: nameInput.length === 0
++                    text: qsTr("e.g., Favorite Videos")
++                    color: VLCStyle.palette.juxtFgA4
++                    font.pixelSize: VLCStyle.fontSize_large
++                }
++            }
++
++            Rectangle {
++                Layout.fillWidth: true
++                Layout.topMargin: VLCStyle.dp(16, VLCStyle.scale)
++                Layout.bottomMargin: VLCStyle.dp(16, VLCStyle.scale)
++                implicitHeight: VLCStyle.border
++                color: VLCStyle.palette.juxtDividerDim
++            }
++
++            T.Label {
++                text: qsTr("Select Files")
++                color: viewTheme.fg.primary
++                font.pixelSize: VLCStyle.fontSize_xlarge
++            }
++
++            T.Label {
++                text: qsTr("These files will be added to the playlist.")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_normal
++            }
++
++            // the drop box: dashed, filled with the files once there are some
++            Rectangle {
++                id: dropBox
++
++                Layout.fillWidth: true
++                Layout.fillHeight: true
++                Layout.topMargin: VLCStyle.dp(16, VLCStyle.scale)
++                Layout.minimumHeight: VLCStyle.dp(100, VLCStyle.scale)
++
++                radius: VLCStyle.dp(4, VLCStyle.scale)
++                color: drop.containsDrag ? Qt.darker(VLCStyle.palette.juxtBgA4, 1.3) : VLCStyle.palette.juxtBgB2
++
++                // dashed outline (this Qt has no Canvas, so dashes are rectangles)
++                Dashes { anchors.top: parent.top; width: parent.width; height: 1 }
++                Dashes { anchors.bottom: parent.bottom; width: parent.width; height: 1 }
++                Dashes { anchors.left: parent.left; width: 1; height: parent.height }
++                Dashes { anchors.right: parent.right; width: 1; height: parent.height }
++
++                DropArea {
++                    id: drop
++
++                    anchors.fill: parent
++                    keys: ["text/uri-list"]
++                    onDropped: (event) => {
++                        root.addFiles(event.urls)
++                        event.acceptProposedAction()
++                    }
++                }
++
++                // empty: the hint and a "+" that opens the file picker
++                Column {
++                    anchors.centerIn: parent
++                    visible: root.files.length === 0
++                    spacing: VLCStyle.dp(16, VLCStyle.scale)
++
++                    T.Label {
++                        anchors.horizontalCenter: parent.horizontalCenter
++                        text: qsTr("Drag files into the box or click here to select files.")
++                        color: VLCStyle.palette.juxtFgA3
++                        font.pixelSize: VLCStyle.fontSize_large
++                    }
++
++                    T.AbstractButton {
++                        id: pickButton
++
++                        anchors.horizontalCenter: parent.horizontalCenter
++                        width: VLCStyle.dp(84, VLCStyle.scale)
++                        height: VLCStyle.dp(30, VLCStyle.scale)
++
++                        Accessible.name: qsTr("Select files")
++
++                        onClicked: root.addFiles(VLCSettings.chooseFiles())
++
++                        background: Rectangle {
++                            radius: VLCStyle.dp(4, VLCStyle.scale)
++                            color: VLCStyle.palette.juxtBgA3
++                            opacity: pickButton.hovered ? 0.8 : 1.0
++                        }
++                        contentItem: Widgets.IconLabel {
++                            horizontalAlignment: Text.AlignHCenter
++                            verticalAlignment: Text.AlignVCenter
++                            text: VLCIcons.add
++                            color: viewTheme.fg.secondary
++                            font.pixelSize: VLCStyle.icon_normal
++                        }
++                    }
++                }
++
++                // a click anywhere on the empty box picks files, as the hint says
++                MouseArea {
++                    anchors.fill: parent
++                    z: -1
++                    enabled: root.files.length === 0
++                    onClicked: root.addFiles(VLCSettings.chooseFiles())
++                }
++
++                // the files picked so far, each with a remove button, and more to add
++                ListView {
++                    id: fileList
++
++                    anchors.fill: parent
++                    anchors.margins: VLCStyle.dp(8, VLCStyle.scale)
++                    visible: root.files.length > 0
++                    clip: true
++                    model: root.files
++                    boundsBehavior: Flickable.StopAtBounds
++
++                    T.ScrollBar.vertical: Widgets.ScrollBarExt { }
++
++                    delegate: Item {
++                        id: fileRow
++
++                        required property string modelData
++                        required property int index
++
++                        width: fileList.width
++                        height: VLCStyle.dp(32, VLCStyle.scale)
++
++                        T.Label {
++                            anchors.left: parent.left
++                            anchors.leftMargin: VLCStyle.dp(8, VLCStyle.scale)
++                            anchors.right: removeButton.left
++                            anchors.verticalCenter: parent.verticalCenter
++                            text: root.fileName(fileRow.modelData)
++                            elide: Text.ElideMiddle
++                            color: viewTheme.fg.secondary
++                            font.pixelSize: VLCStyle.fontSize_normal
++                        }
++
++                        Widgets.IconToolButton {
++                            id: removeButton
++
++                            anchors.right: parent.right
++                            anchors.verticalCenter: parent.verticalCenter
++                            text: VLCIcons.close
++                            description: qsTr("Remove %1").arg(root.fileName(fileRow.modelData))
++                            font.pixelSize: VLCStyle.icon_small
++                            onClicked: root.files = root.files.filter((f, i) => i !== fileRow.index)
++                        }
++                    }
++
++                    footer: T.AbstractButton {
++                        id: moreButton
++
++                        width: fileList.width
++                        height: VLCStyle.dp(32, VLCStyle.scale)
++
++                        text: qsTr("Add more files")
++                        Accessible.name: text
++
++                        onClicked: root.addFiles(VLCSettings.chooseFiles())
++
++                        contentItem: Row {
++                            spacing: VLCStyle.dp(8, VLCStyle.scale)
++                            leftPadding: VLCStyle.dp(8, VLCStyle.scale)
++
++                            Widgets.IconLabel {
++                                anchors.verticalCenter: parent.verticalCenter
++                                text: VLCIcons.add
++                                color: moreButton.hovered ? viewTheme.fg.primary : theme.fg.secondary
++                                font.pixelSize: VLCStyle.icon_small
++                            }
++                            T.Label {
++                                anchors.verticalCenter: parent.verticalCenter
++                                text: moreButton.text
++                                color: moreButton.hovered ? viewTheme.fg.primary : theme.fg.secondary
++                                font.pixelSize: VLCStyle.fontSize_normal
++                            }
++                        }
++                    }
++                }
++            }
++        }
++
++        Item {
++            id: buttons
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.bottom: parent.bottom
++            anchors.margins: card.pad
++            height: VLCStyle.dp(32, VLCStyle.scale)
++
++            DialogButton {
++                anchors.left: parent.left
++                text: qsTr("Cancel")
++                onClicked: root.closed()
++            }
++
++            DialogButton {
++                anchors.right: parent.right
++                text: qsTr("Save")
++                accent: true
++                enabled: root.canSave
++                onClicked: root.save()
++            }
++        }
++    }
++
++    // A dashed line along the item's longer side: 4 px dashes, 4 px gaps
++    component Dashes: Item {
++        id: dashes
++
++        readonly property bool horizontal: width >= height
++        readonly property real length: horizontal ? width : height
++
++        Repeater {
++            model: Math.max(0, Math.ceil(dashes.length / 8))
++
++            Rectangle {
++                required property int index
++
++                x: dashes.horizontal ? index * 8 : 0
++                y: dashes.horizontal ? 0 : index * 8
++                width: dashes.horizontal ? Math.min(4, dashes.length - index * 8) : dashes.width
++                height: dashes.horizontal ? dashes.height : Math.min(4, dashes.length - index * 8)
++                color: VLCStyle.palette.juxtFgA4
++            }
++        }
++    }
++
++    component DialogButton: T.AbstractButton {
++        id: button
++
++        property bool accent: false
++
++        ColorContext { id: btView; colorSet: ColorContext.View }
++        ColorContext { id: btAccent; colorSet: ColorContext.ButtonAccent }
++
++        implicitWidth: Math.max(VLCStyle.dp(94, VLCStyle.scale), buttonLabel.implicitWidth + VLCStyle.dp(32, VLCStyle.scale))
++        implicitHeight: VLCStyle.dp(32, VLCStyle.scale)
++
++        background: Rectangle {
++            radius: VLCStyle.dp(4, VLCStyle.scale)
++            color: (button.accent && button.enabled) ? btAccent.bg.primary
++                                                     : (button.enabled ? VLCStyle.palette.juxtBgA3
++                                                                       : VLCStyle.palette.darkGrey200)
++            opacity: button.hovered ? 0.85 : 1.0
++        }
++
++        contentItem: T.Label {
++            id: buttonLabel
++
++            horizontalAlignment: Text.AlignHCenter
++            verticalAlignment: Text.AlignVCenter
++            text: button.text
++            color: (button.accent && button.enabled) ? btAccent.fg.primary
++                                                     : (button.enabled ? btView.fg.secondary
++                                                                       : VLCStyle.palette.juxtFgA4)
++            font.pixelSize: VLCStyle.fontSize_large
++            font.weight: Font.DemiBold
++        }
++    }
++}
+diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
+index 0cb6313..718c2cd 100644
+--- a/modules/gui/qt/dialogs/dialogs_provider.cpp
++++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
+@@ -671,6 +671,11 @@ void DialogsProvider::openDiscDialog()
+ {
+     openDialog( OpenDialog::OPEN_DISC_TAB );
+ }
++void DialogsProvider::newPlaylistDialog()
++{
++    emit newPlaylistRequested();
++}
++
+ void DialogsProvider::openNetDialog()
+ {
+     if (isSignalConnected(QMetaMethod::fromSignal(&DialogsProvider::networkStreamRequested)))
+diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
+index ceb11dc..b133683 100644
+--- a/modules/gui/qt/dialogs/dialogs_provider.hpp
++++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
+@@ -221,6 +221,8 @@ public slots:
+     void classicPrefsDialog();
+     // Juxtopposed: opens the keyboard shortcuts dialog (classic prefs if none)
+     void hotkeysDialog();
++    // Juxtopposed: the New Playlist dialog (QML only)
++    void newPlaylistDialog();
+     void firstRunDialog();
+     void extendedDialog();
+     void synchroDialog();
+@@ -317,6 +319,7 @@ signals:
+     void onboardingRequested();
+     // Juxtopposed: Open Network Stream is the QML dialog when it is listening
+     void networkStreamRequested();
++    void newPlaylistRequested();
+ #ifdef UPDATE_CHECK
+     void updateDialogVisibleChanged();
+ #endif
+diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
+index 84f844e..129ec35 100644
+--- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
++++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
+@@ -338,13 +338,36 @@ void VLCSettings::finishOnboarding(const QString &mediaFolder)
+ }
+ 
+ void VLCSettings::saveStreamPlaylist(const QString &name, const QStringList &urls)
++{
++    if (!urls.isEmpty())
++        makeLibraryPlaylist(name, urls, true);
++}
++
++QStringList VLCSettings::chooseFiles()
++{
++    const QList<QUrl> picked = QFileDialog::getOpenFileUrls(nullptr, qtr("Select files"),
++                                                            QUrl::fromLocalFile(QDir::homePath()));
++    QStringList urls;
++    for (const QUrl &url : picked)
++        urls.append(url.toString(QUrl::FullyEncoded));
++    return urls;
++}
++
++void VLCSettings::createPlaylist(const QString &name, const QStringList &urls)
++{
++    makeLibraryPlaylist(name, urls, false);
++}
++
++// A media library playlist with that name holding those links: streams for
++// network links, external media for files outside the library folders
++void VLCSettings::makeLibraryPlaylist(const QString &name, const QStringList &urls, bool streams)
+ {
+     MediaLib *ml = m_intf->p_mi ? m_intf->p_mi->getMediaLibrary() : nullptr;
+-    if (!ml || name.trimmed().isEmpty() || urls.isEmpty())
++    if (!ml || name.trimmed().isEmpty())
+         return;
+ 
+     const QByteArray title = name.trimmed().toUtf8();
+-    ml->runOnMLThread(this, [title, urls](vlc_medialibrary_t *p_ml) {
++    ml->runOnMLThread(this, [title, urls, streams](vlc_medialibrary_t *p_ml) {
+         vlc_ml_playlist_t *playlist = vlc_ml_playlist_create(p_ml, title.constData());
+         if (!playlist)
+             return;
+@@ -353,10 +376,11 @@ void VLCSettings::saveStreamPlaylist(const QString &name, const QStringList &url
+         for (const QString &url : urls)
+         {
+             const QByteArray mrl = url.toUtf8();
+-            // a link already known (as a stream or a file) is reused
++            // a link the library already knows is reused
+             vlc_ml_media_t *media = vlc_ml_get_media_by_mrl(p_ml, mrl.constData());
+             if (!media)
+-                media = vlc_ml_new_stream(p_ml, mrl.constData());
++                media = streams ? vlc_ml_new_stream(p_ml, mrl.constData())
++                                : vlc_ml_new_external_media(p_ml, mrl.constData());
+             if (media)
+             {
+                 ids.push_back(media->i_id);
+diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
+index 1ff53b0..1ce9a47 100644
+--- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
++++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
+@@ -68,6 +68,16 @@ public:
+     // with that name (in the background)
+     Q_INVOKABLE void saveStreamPlaylist(const QString &name, const QStringList &urls);
+ 
++    // New Playlist: a file picker (file URLs, empty if cancelled), and the
++    // playlist made from them in the media library (in the background)
++    Q_INVOKABLE QStringList chooseFiles();
++    Q_INVOKABLE void createPlaylist(const QString &name, const QStringList &urls);
++
++private:
++    void makeLibraryPlaylist(const QString &name, const QStringList &urls, bool streams);
++
++public:
++
+     // Every hotkey action: [{ name: "key-...", text, value, globalValue }]
+     Q_INVOKABLE QVariantList hotkeys() const;
+ 
+diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
+index 2400fc1..524ea3e 100644
+--- a/modules/gui/qt/maininterface/qml/MainInterface.qml
++++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
+@@ -393,6 +393,35 @@ Item {
+             }
+         }
+ 
++        // Juxtopposed: New Playlist
++        Loader {
++            id: newPlaylistLoader
++
++            anchors.fill: parent
++            z: 11
++
++            active: false
++            focus: active
++            source: "qrc:///qt/qml/VLC/Dialogs/NewPlaylistDialog.qml"
++
++            Connections {
++                target: DialogsProvider
++                function onNewPlaylistRequested() {
++                    newPlaylistLoader.active = true
++                    newPlaylistLoader.forceActiveFocus()
++                }
++            }
++
++            Connections {
++                target: newPlaylistLoader.item
++                ignoreUnknownSignals: true
++                function onClosed() {
++                    newPlaylistLoader.active = false
++                    viewLoader.forceActiveFocus()
++                }
++            }
++        }
++
+         // Juxtopposed: the first run, above everything else
+         Loader {
+             id: onboardingLoader
+diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
+index fe44428..21af5a3 100644
+--- a/modules/gui/qt/meson.build
++++ b/modules/gui/qt/meson.build
+@@ -619,6 +619,7 @@ qml_modules += {
+         'dialogs/dialogs/qml/SettingsRow.qml',
+         'dialogs/dialogs/qml/HotkeysWindow.qml',
+         'dialogs/dialogs/qml/NetworkStreamDialog.qml',
++        'dialogs/dialogs/qml/NewPlaylistDialog.qml',
+         'dialogs/dialogs/qml/Onboarding.qml',
+         'dialogs/dialogs/qml/SettingsWindow.qml',
+         'dialogs/dialogs/qml/WindowDialog.qml',
+diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
+index 688cd02..143a29d 100644
+--- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
++++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
+@@ -113,23 +113,13 @@ Rectangle {
+         return ""
+     }
+ 
+-    property bool _namingPlaylist: false
+-
+     function _add() {
+         if (_addKind === "folder")
+             VLCSettings.addLibraryFolder()
+         else if (_addKind === "playlist")
+-            _namingPlaylist = true
+-    }
+-
+-    function _createPlaylist(name) {
+-        _namingPlaylist = false
+-        if (name.trim().length > 0)
+-            playlists.create(name.trim(), [])
++            DialogsProvider.newPlaylistDialog()
+     }
+ 
+-    onLevelChanged: _namingPlaylist = false
+-
+     color: theme.bg.primary
+ 
+     readonly property ColorContext colorContext: ColorContext {
+@@ -686,63 +676,14 @@ Rectangle {
+     Component {
+         id: addRow
+ 
+-        Item {
++        // Create playlist opens the New Playlist dialog
++        SidePanelLibraryRow {
+             width: list.width
+-            height: VLCStyle.dp(42, VLCStyle.scale)
+-
+-            SidePanelLibraryRow {
+-                anchors.fill: parent
+-                visible: !root._namingPlaylist
+-
+-                rowData: ({ name: root._addKind === "playlist" ? qsTr("Create playlist") : qsTr("Add"),
+-                            icon: VLCIcons.add })
+ 
+-                onClicked: root._add()
+-            }
+-
+-            Rectangle {
+-                anchors.fill: parent
+-                anchors.leftMargin: VLCStyle.dp(6, VLCStyle.scale)
+-                anchors.rightMargin: VLCStyle.dp(6, VLCStyle.scale)
+-                anchors.topMargin: VLCStyle.dp(8, VLCStyle.scale)
+-                anchors.bottomMargin: VLCStyle.dp(8, VLCStyle.scale)
+-                visible: root._namingPlaylist
+-                radius: VLCStyle.dp(4, VLCStyle.scale)
+-                color: theme.bg.secondary
+-
+-                TextInput {
+-                    id: playlistName
+-
+-                    anchors.fill: parent
+-                    anchors.leftMargin: VLCStyle.dp(8, VLCStyle.scale)
+-                    anchors.rightMargin: VLCStyle.dp(8, VLCStyle.scale)
+-                    verticalAlignment: TextInput.AlignVCenter
+-                    clip: true
+-                    selectByMouse: true
+-
+-                    color: theme.fg.primary
+-                    font.pixelSize: VLCStyle.fontSize_normal
+-
+-                    Accessible.name: qsTr("New playlist name")
+-
+-                    onVisibleChanged: {
+-                        text = ""
+-                        if (visible)
+-                            forceActiveFocus()
+-                    }
+-                    onAccepted: root._createPlaylist(text)
+-                    Keys.onEscapePressed: root._namingPlaylist = false
+-                }
++            rowData: ({ name: root._addKind === "playlist" ? qsTr("Create playlist") : qsTr("Add"),
++                        icon: VLCIcons.add })
+ 
+-                T.Label {
+-                    anchors.fill: playlistName
+-                    verticalAlignment: Text.AlignVCenter
+-                    visible: playlistName.text.length === 0
+-                    text: qsTr("Playlist name, then Enter")
+-                    color: windowTheme.fg.secondary
+-                    font.pixelSize: VLCStyle.fontSize_normal
+-                }
+-            }
++            onClicked: root._add()
+         }
+     }
+ 
+-- 
+2.45.0.windows.1
+
