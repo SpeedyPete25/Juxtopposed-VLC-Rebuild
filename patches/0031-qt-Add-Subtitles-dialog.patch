@@ -1,0 +1,568 @@
+From b9a7ad2e11117246fc9c63b9789809bf4e72498c Mon Sep 17 00:00:00 2001
+From: Mitch Johnston <mitch.johnston25@gmail.com>
+Date: Mon, 7 Dec 2026 20:56:39 +1030
+Subject: [PATCH] qt: Add Subtitles dialog
+
+Add Subtitle File now opens the design's Add Subtitles dialog instead of a plain file picker, for adding to this file from the computer: it lists the subtitle files (VLC's own subtitle extensions) of the playing file's folder, or of a folder picked from the folder bar, and Save adds the ticked ones to what is playing and selects them. Save stays disabled until a file is ticked and while nothing plays. The design's folder and playlist targets and its OpenSubtitles search are not in this step, so its two dropdowns are shown as fixed labels.
+---
+ modules/gui/qt/Makefile.am                    |   1 +
+ .../dialogs/qml/AddSubtitlesDialog.qml        | 374 ++++++++++++++++++
+ modules/gui/qt/dialogs/dialogs_provider.cpp   |   5 +
+ modules/gui/qt/dialogs/dialogs_provider.hpp   |   2 +
+ .../qt/dialogs/preferences/vlc_settings.cpp   |  38 ++
+ .../qt/dialogs/preferences/vlc_settings.hpp   |   7 +
+ .../qt/maininterface/qml/MainInterface.qml    |  29 ++
+ modules/gui/qt/meson.build                    |   1 +
+ 8 files changed, 457 insertions(+)
+ create mode 100644 modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
+
+diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
+index 6d2fb83..774f3aa 100644
+--- a/modules/gui/qt/Makefile.am
++++ b/modules/gui/qt/Makefile.am
+@@ -1076,6 +1076,7 @@ libqml_module_dialogs_a_QML = \
+ 	dialogs/dialogs/qml/ModalDialog.qml \
+ 	dialogs/dialogs/qml/SettingsPages.qml \
+ 	dialogs/dialogs/qml/SettingsRow.qml \
++	dialogs/dialogs/qml/AddSubtitlesDialog.qml \
+ 	dialogs/dialogs/qml/HotkeysWindow.qml \
+ 	dialogs/dialogs/qml/NetworkStreamDialog.qml \
+ 	dialogs/dialogs/qml/NewPlaylistDialog.qml \
+diff --git a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
+new file mode 100644
+index 0000000..2b72907
+--- /dev/null
++++ b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
+@@ -0,0 +1,374 @@
++/*****************************************************************************
++ * Copyright (C) 2026 VLC authors and VideoLAN
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 2 of the License, or
++ * ( at your option ) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
++ *****************************************************************************/
++import QtQuick
++import QtQuick.Layouts
++import QtQuick.Templates as T
++
++import VLC.MainInterface
++import VLC.Style
++import VLC.Widgets as Widgets
++import VLC.Player
++import VLC.Dialogs
++
++// Juxtopposed: Add Subtitles (Figma "Add Subtitles to Playlist/Folder"), to
++// this file from the computer: the subtitle files of a folder (the playing
++// file's to begin with), ticked and added to what is playing. The design's
++// folder and playlist targets and its OpenSubtitles search are not here yet.
++FocusScope {
++    id: root
++
++    signal closed()
++
++    property string folder: VLCSettings.currentMediaFolder()
++    property var files: VLCSettings.subtitleFiles(folder)
++    property var picked: ({})
++
++    readonly property int pickedCount: Object.keys(picked).filter((k) => picked[k]).length
++    readonly property bool playing: Player.playingState !== Player.PLAYING_STATE_STOPPED
++
++    onFolderChanged: picked = ({})
++
++    function toggle(url) {
++        const next = Object.assign({}, picked)
++        next[url] = !next[url]
++        picked = next
++    }
++
++    function save() {
++        const urls = Object.keys(picked).filter((k) => picked[k])
++        if (urls.length === 0 || !playing)
++            return
++        VLCSettings.addSubtitles(urls)
++        root.closed()
++    }
++
++    // "C:\Users\x\Videos\Shows\S01" -> "Videos / Shows / S01", as in the design
++    function folderLabel(path) {
++        const parts = path.split(/[\\/]/).filter((p) => p.length > 0)
++        return parts.slice(-4).join(" / ")
++    }
++
++    focus: true
++
++    Keys.onEscapePressed: root.closed()
++
++    ColorContext { id: viewTheme; colorSet: ColorContext.View }
++    ColorContext { id: theme; colorSet: ColorContext.Window }
++
++    Rectangle {
++        anchors.fill: parent
++        color: Qt.rgba(0, 0, 0, 0.6)
++
++        MouseArea {
++            anchors.fill: parent
++            acceptedButtons: Qt.AllButtons
++            onWheel: (wheel) => wheel.accepted = true
++            onClicked: root.closed()
++        }
++    }
++
++    Rectangle {
++        id: card
++
++        anchors.centerIn: parent
++        width: Math.min(VLCStyle.dp(1048, VLCStyle.scale), parent.width - VLCStyle.dp(32, VLCStyle.scale))
++        height: Math.min(VLCStyle.dp(800, VLCStyle.scale), parent.height - VLCStyle.dp(32, VLCStyle.scale))
++
++        radius: VLCStyle.dp(8, VLCStyle.scale)
++        color: VLCStyle.palette.juxtBgB1
++        clip: true
++
++        MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
++
++        readonly property real pad: VLCStyle.dp(20, VLCStyle.scale)
++
++        // Title bar and the bar of choices under it
++        Rectangle {
++            id: top
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.top: parent.top
++            height: VLCStyle.dp(100, VLCStyle.scale)
++            radius: card.radius
++            color: VLCStyle.palette.juxtBgB2
++
++            Rectangle {
++                anchors.left: parent.left
++                anchors.right: parent.right
++                anchors.bottom: parent.bottom
++                height: parent.radius
++                color: parent.color
++            }
++
++            T.Label {
++                anchors.left: parent.left
++                anchors.leftMargin: card.pad
++                y: VLCStyle.dp(16, VLCStyle.scale)
++                text: qsTr("Add Subtitles")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_large
++            }
++
++            Widgets.IconToolButton {
++                anchors.right: parent.right
++                anchors.rightMargin: VLCStyle.dp(8, VLCStyle.scale)
++                y: VLCStyle.dp(8, VLCStyle.scale)
++                text: VLCIcons.close
++                description: qsTr("Close")
++                font.pixelSize: VLCStyle.icon_normal
++                onClicked: root.closed()
++            }
++
++            RowLayout {
++                anchors.left: parent.left
++                anchors.right: parent.right
++                anchors.bottom: parent.bottom
++                anchors.leftMargin: VLCStyle.dp(8, VLCStyle.scale)
++                anchors.rightMargin: VLCStyle.dp(8, VLCStyle.scale)
++                anchors.bottomMargin: VLCStyle.dp(10, VLCStyle.scale)
++                spacing: VLCStyle.dp(10, VLCStyle.scale)
++
++                // the only target and source so far, shown as in the design
++                Chip { text: qsTr("To This File") }
++                Chip { text: qsTr("From Computer") }
++
++                T.AbstractButton {
++                    id: folderButton
++
++                    Layout.fillWidth: true
++                    implicitHeight: VLCStyle.dp(32, VLCStyle.scale)
++
++                    text: root.folderLabel(root.folder)
++                    Accessible.name: qsTr("Choose a folder")
++
++                    onClicked: {
++                        const path = VLCSettings.chooseFolder(root.folder)
++                        if (path.length > 0)
++                            root.folder = path
++                    }
++
++                    background: Rectangle {
++                        radius: VLCStyle.dp(4, VLCStyle.scale)
++                        color: folderButton.hovered ? VLCStyle.palette.juxtBgPill : VLCStyle.palette.juxtBgA3
++                    }
++
++                    contentItem: Row {
++                        leftPadding: VLCStyle.dp(10, VLCStyle.scale)
++                        spacing: VLCStyle.dp(12, VLCStyle.scale)
++
++                        Widgets.IconLabel {
++                            anchors.verticalCenter: parent.verticalCenter
++                            text: VLCIcons.folder
++                            color: theme.fg.secondary
++                            font.pixelSize: VLCStyle.icon_normal
++                        }
++
++                        T.Label {
++                            anchors.verticalCenter: parent.verticalCenter
++                            width: folderButton.width - VLCStyle.dp(60, VLCStyle.scale)
++                            text: folderButton.text
++                            elide: Text.ElideLeft
++                            color: theme.fg.secondary
++                            font.pixelSize: VLCStyle.fontSize_large
++                        }
++                    }
++                }
++            }
++        }
++
++        ListView {
++            id: list
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.top: top.bottom
++            anchors.bottom: buttons.top
++            anchors.margins: card.pad
++            anchors.bottomMargin: VLCStyle.dp(16, VLCStyle.scale)
++
++            clip: true
++            spacing: VLCStyle.dp(4, VLCStyle.scale)
++            boundsBehavior: Flickable.StopAtBounds
++            model: root.files
++
++            T.ScrollBar.vertical: Widgets.ScrollBarExt { }
++
++            delegate: T.AbstractButton {
++                id: fileRow
++
++                required property var modelData
++
++                readonly property bool isPicked: !!root.picked[modelData.url]
++
++                width: list.width
++                height: VLCStyle.dp(34, VLCStyle.scale)
++
++                text: modelData.name
++                Accessible.role: Accessible.CheckBox
++                Accessible.name: text
++                Accessible.checked: isPicked
++                Accessible.onToggleAction: root.toggle(modelData.url)
++                Accessible.onPressAction: root.toggle(modelData.url)
++
++                onClicked: root.toggle(modelData.url)
++
++                background: Rectangle {
++                    radius: VLCStyle.dp(4, VLCStyle.scale)
++                    color: fileRow.isPicked ? VLCStyle.palette.juxtBgB2
++                                            : (fileRow.hovered ? VLCStyle.palette.juxtBgA5 : "transparent")
++                }
++
++                contentItem: Item {
++                    Widgets.IconLabel {
++                        id: fileIcon
++
++                        anchors.left: parent.left
++                        anchors.leftMargin: VLCStyle.dp(10, VLCStyle.scale)
++                        anchors.verticalCenter: parent.verticalCenter
++                        text: VLCIcons.audiosub
++                        color: theme.fg.secondary
++                        font.pixelSize: VLCStyle.icon_normal
++                    }
++
++                    T.Label {
++                        anchors.left: fileIcon.right
++                        anchors.leftMargin: VLCStyle.dp(14, VLCStyle.scale)
++                        anchors.right: checkMark.left
++                        anchors.verticalCenter: parent.verticalCenter
++                        text: fileRow.text
++                        elide: Text.ElideMiddle
++                        color: fileRow.isPicked ? viewTheme.fg.primary : theme.fg.secondary
++                        font.pixelSize: VLCStyle.fontSize_large
++                    }
++
++                    Widgets.IconLabel {
++                        id: checkMark
++
++                        anchors.right: parent.right
++                        anchors.rightMargin: VLCStyle.dp(10, VLCStyle.scale)
++                        anchors.verticalCenter: parent.verticalCenter
++                        visible: fileRow.isPicked
++                        text: VLCIcons.check
++                        color: theme.accent
++                        font.pixelSize: VLCStyle.icon_normal
++                    }
++                }
++            }
++
++            T.Label {
++                anchors.centerIn: parent
++                visible: list.count === 0
++                text: qsTr("No subtitle files in this folder.")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_large
++            }
++        }
++
++        Item {
++            id: buttons
++
++            anchors.left: parent.left
++            anchors.right: parent.right
++            anchors.bottom: parent.bottom
++            anchors.margins: card.pad
++            height: VLCStyle.dp(32, VLCStyle.scale)
++
++            DialogButton {
++                anchors.left: parent.left
++                text: qsTr("Cancel")
++                onClicked: root.closed()
++            }
++
++            T.Label {
++                anchors.right: saveButton.left
++                anchors.rightMargin: VLCStyle.dp(16, VLCStyle.scale)
++                anchors.verticalCenter: parent.verticalCenter
++                visible: !root.playing
++                text: qsTr("Play a file to add subtitles to it.")
++                color: theme.fg.secondary
++                font.pixelSize: VLCStyle.fontSize_normal
++            }
++
++            DialogButton {
++                id: saveButton
++
++                anchors.right: parent.right
++                text: qsTr("Save")
++                accent: true
++                enabled: root.pickedCount > 0 && root.playing
++                onClicked: root.save()
++            }
++        }
++    }
++
++    // A choice in the top bar; a static label until there is more than one option
++    component Chip: Rectangle {
++        property alias text: chipLabel.text
++
++        ColorContext { id: chipTheme; colorSet: ColorContext.Window }
++
++        implicitWidth: Math.max(VLCStyle.dp(190, VLCStyle.scale), chipLabel.implicitWidth + VLCStyle.dp(24, VLCStyle.scale))
++        implicitHeight: VLCStyle.dp(32, VLCStyle.scale)
++        radius: VLCStyle.dp(4, VLCStyle.scale)
++        color: VLCStyle.palette.juxtBgA3
++
++        T.Label {
++            id: chipLabel
++
++            anchors.left: parent.left
++            anchors.leftMargin: VLCStyle.dp(12, VLCStyle.scale)
++            anchors.verticalCenter: parent.verticalCenter
++            color: chipTheme.fg.secondary
++            font.pixelSize: VLCStyle.fontSize_large
++        }
++    }
++
++    component DialogButton: T.AbstractButton {
++        id: button
++
++        property bool accent: false
++
++        ColorContext { id: btView; colorSet: ColorContext.View }
++        ColorContext { id: btAccent; colorSet: ColorContext.ButtonAccent }
++
++        implicitWidth: Math.max(VLCStyle.dp(94, VLCStyle.scale), buttonLabel.implicitWidth + VLCStyle.dp(32, VLCStyle.scale))
++        implicitHeight: VLCStyle.dp(32, VLCStyle.scale)
++
++        background: Rectangle {
++            radius: VLCStyle.dp(4, VLCStyle.scale)
++            color: (button.accent && button.enabled) ? btAccent.bg.primary
++                                                     : (button.enabled ? VLCStyle.palette.juxtBgA3
++                                                                       : VLCStyle.palette.darkGrey200)
++            opacity: button.hovered ? 0.85 : 1.0
++        }
++
++        contentItem: T.Label {
++            id: buttonLabel
++
++            horizontalAlignment: Text.AlignHCenter
++            verticalAlignment: Text.AlignVCenter
++            text: button.text
++            color: (button.accent && button.enabled) ? btAccent.fg.primary
++                                                     : (button.enabled ? btView.fg.secondary
++                                                                       : VLCStyle.palette.juxtFgA4)
++            font.pixelSize: VLCStyle.fontSize_large
++            font.weight: Font.DemiBold
++        }
++    }
++}
+diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
+index 718c2cd..f2fc9fc 100644
+--- a/modules/gui/qt/dialogs/dialogs_provider.cpp
++++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
+@@ -1033,6 +1033,11 @@ void  DialogsProvider::loadMediaFile( const es_format_category_e category, const
+ 
+ void DialogsProvider::loadSubtitlesFile()
+ {
++    if (isSignalConnected(QMetaMethod::fromSignal(&DialogsProvider::addSubtitlesRequested)))
++    {
++        emit addSubtitlesRequested();
++        return;
++    }
+     loadMediaFile( SPU_ES, EXT_FILTER_SUBTITLE, qtr( "Open subtitles..." ) );
+ }
+ 
+diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
+index b133683..a27c222 100644
+--- a/modules/gui/qt/dialogs/dialogs_provider.hpp
++++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
+@@ -320,6 +320,8 @@ signals:
+     // Juxtopposed: Open Network Stream is the QML dialog when it is listening
+     void networkStreamRequested();
+     void newPlaylistRequested();
++    // Juxtopposed: Add Subtitle File is the QML dialog when it is listening
++    void addSubtitlesRequested();
+ #ifdef UPDATE_CHECK
+     void updateDialogVisibleChanged();
+ #endif
+diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
+index 129ec35..a74d722 100644
+--- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
++++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
+@@ -40,6 +40,7 @@
+ 
+ #include <vlc_actions.h>
+ #include <vlc_configuration.h>
++#include <vlc_interface.h>
+ #include <vlc_media_library.h>
+ #include <vlc_extensions.h>
+ #include <vlc_modules.h>
+@@ -353,6 +354,43 @@ QStringList VLCSettings::chooseFiles()
+     return urls;
+ }
+ 
++QString VLCSettings::currentMediaFolder() const
++{
++    const QUrl url = m_intf->p_mainPlayerController->getUrl();
++    if (url.isLocalFile())
++    {
++        const QString dir = QFileInfo(url.toLocalFile()).absolutePath();
++        if (QDir(dir).exists())
++            return QDir::toNativeSeparators(dir);
++    }
++    return defaultMediaFolder();
++}
++
++QVariantList VLCSettings::subtitleFiles(const QString &folder) const
++{
++    // VLC's own list of subtitle extensions ("*.srt;*.ass;...")
++    const QStringList filters = QString(EXTENSIONS_SUBTITLE).split(';', Qt::SkipEmptyParts);
++
++    QVariantList result;
++    const QFileInfoList entries = QDir(folder).entryInfoList(filters, QDir::Files | QDir::Readable,
++                                                              QDir::Name | QDir::IgnoreCase);
++    for (const QFileInfo &entry : entries)
++        result.append(QVariantMap {
++            { "name", entry.fileName() },
++            { "url", QUrl::fromLocalFile(entry.absoluteFilePath()).toString(QUrl::FullyEncoded) },
++        });
++    return result;
++}
++
++int VLCSettings::addSubtitles(const QStringList &urls)
++{
++    int added = 0;
++    for (const QString &url : urls)
++        if (m_intf->p_mainPlayerController->associateSubtitleFile(url))
++            ++added;
++    return added;
++}
++
+ void VLCSettings::createPlaylist(const QString &name, const QStringList &urls)
+ {
+     makeLibraryPlaylist(name, urls, false);
+diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
+index 1ce9a47..c43ac3a 100644
+--- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
++++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
+@@ -71,6 +71,13 @@ public:
+     // New Playlist: a file picker (file URLs, empty if cancelled), and the
+     // playlist made from them in the media library (in the background)
+     Q_INVOKABLE QStringList chooseFiles();
++
++    // Add Subtitles: the folder of the playing file (or the videos folder),
++    // the subtitle files of a folder ([{ name, url }], by name), and adding
++    // them to what is playing (returns how many were added)
++    Q_INVOKABLE QString currentMediaFolder() const;
++    Q_INVOKABLE QVariantList subtitleFiles(const QString &folder) const;
++    Q_INVOKABLE int addSubtitles(const QStringList &urls);
+     Q_INVOKABLE void createPlaylist(const QString &name, const QStringList &urls);
+ 
+ private:
+diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
+index 524ea3e..e2078c1 100644
+--- a/modules/gui/qt/maininterface/qml/MainInterface.qml
++++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
+@@ -422,6 +422,35 @@ Item {
+             }
+         }
+ 
++        // Juxtopposed: Add Subtitles
++        Loader {
++            id: addSubtitlesLoader
++
++            anchors.fill: parent
++            z: 11
++
++            active: false
++            focus: active
++            source: "qrc:///qt/qml/VLC/Dialogs/AddSubtitlesDialog.qml"
++
++            Connections {
++                target: DialogsProvider
++                function onAddSubtitlesRequested() {
++                    addSubtitlesLoader.active = true
++                    addSubtitlesLoader.forceActiveFocus()
++                }
++            }
++
++            Connections {
++                target: addSubtitlesLoader.item
++                ignoreUnknownSignals: true
++                function onClosed() {
++                    addSubtitlesLoader.active = false
++                    viewLoader.forceActiveFocus()
++                }
++            }
++        }
++
+         // Juxtopposed: the first run, above everything else
+         Loader {
+             id: onboardingLoader
+diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
+index 21af5a3..1f83873 100644
+--- a/modules/gui/qt/meson.build
++++ b/modules/gui/qt/meson.build
+@@ -617,6 +617,7 @@ qml_modules += {
+         'dialogs/dialogs/qml/ModalDialog.qml',
+         'dialogs/dialogs/qml/SettingsPages.qml',
+         'dialogs/dialogs/qml/SettingsRow.qml',
++        'dialogs/dialogs/qml/AddSubtitlesDialog.qml',
+         'dialogs/dialogs/qml/HotkeysWindow.qml',
+         'dialogs/dialogs/qml/NetworkStreamDialog.qml',
+         'dialogs/dialogs/qml/NewPlaylistDialog.qml',
+-- 
+2.45.0.windows.1
+
