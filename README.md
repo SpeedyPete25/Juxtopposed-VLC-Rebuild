@@ -101,8 +101,10 @@ links at once, played from the queue, and kept as a library playlist when
 given a name. New Playlist dialog (name, files picked or dropped into the box),
 opened by the side panel's Create playlist; the design's playlist thumbnail is
 left out, as VLC's media library cannot set one. Add Subtitles dialog in place
-of the plain file picker, to this file from the computer: the subtitle files
-of the playing file's folder (or another), ticked and added to what is playing.
+of the plain file picker, from the computer: to this file (the subtitle files
+of a folder, ticked and added to what is playing) or to this folder (each video
+paired with a subtitle by episode, changeable, and remembered so it is added
+whenever that video plays).
 
 Fixes to VLC itself: choice lists (such as the audio stereo mode) keep their
 labels when the audio output restarts, instead of showing raw values like "1";
@@ -114,5 +116,5 @@ setting is not possible since VLC 4 always follows the Windows display
 language),
 subtitle presets and timeline, menu entries VLC has no action for
 (Favorite and Export Playlist for playlists, Go to Source, Add/Edit Subtitle
-and Audio Tracks, Resync), Add Subtitles to a folder or playlist (matched
-and remembered per episode) and from OpenSubtitles, light theme, library icons.
+and Audio Tracks, Resync), Add Subtitles to a playlist and from
+OpenSubtitles, light theme, library icons.
