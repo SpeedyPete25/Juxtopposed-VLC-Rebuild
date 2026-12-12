@@ -14,7 +14,7 @@ The Video and Music buttons of the side panel rail now browse the library inside
  create mode 100644 modules/gui/qt/player/qml/SidePanelLibrary.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index f352bbf..0ac2ffe 100644
+index f352bbf8..0ac2ffe1 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1213,6 +1213,7 @@ libqml_module_player_a_QML = \
@@ -26,7 +26,7 @@ index f352bbf..0ac2ffe 100644
  	player/qml/Player.qml \
  	player/qml/PlayerControlLayout.qml \
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index 33f57f8..457fcd7 100644
+index 33f57f87..457fcd7a 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -746,6 +746,7 @@ qml_modules += {
@@ -38,7 +38,7 @@ index 33f57f8..457fcd7 100644
         'player/qml/Player.qml',
         'player/qml/PlayerControlLayout.qml',
 diff --git a/modules/gui/qt/player/qml/Player.qml b/modules/gui/qt/player/qml/Player.qml
-index 2afa064..7b3af52 100644
+index 2afa0641..7b3af52c 100644
 --- a/modules/gui/qt/player/qml/Player.qml
 +++ b/modules/gui/qt/player/qml/Player.qml
 @@ -1189,6 +1189,25 @@ FocusScope {
@@ -69,7 +69,7 @@ index 2afa064..7b3af52 100644
              Navigation.parentItem: rootPlayer
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 new file mode 100644
-index 0000000..979f186
+index 00000000..979f1869
 --- /dev/null
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -0,0 +1,286 @@
@@ -360,7 +360,7 @@ index 0000000..979f186
 +    }
 +}
 diff --git a/modules/gui/qt/player/qml/SidePanelRail.qml b/modules/gui/qt/player/qml/SidePanelRail.qml
-index 685098f..312414e 100644
+index 685098fc..312414ec 100644
 --- a/modules/gui/qt/player/qml/SidePanelRail.qml
 +++ b/modules/gui/qt/player/qml/SidePanelRail.qml
 @@ -23,14 +23,17 @@ import VLC.Widgets as Widgets

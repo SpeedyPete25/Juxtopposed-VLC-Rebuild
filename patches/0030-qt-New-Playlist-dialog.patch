@@ -18,7 +18,7 @@ Create playlist in the side panel now opens the design's New Playlist dialog ins
  create mode 100644 modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 348403e..6d2fb83 100644
+index 348403e2..6d2fb836 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1078,6 +1078,7 @@ libqml_module_dialogs_a_QML = \
@@ -31,7 +31,7 @@ index 348403e..6d2fb83 100644
  	dialogs/dialogs/qml/WindowDialog.qml \
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml
 new file mode 100644
-index 0000000..c612898
+index 00000000..c6128989
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/NewPlaylistDialog.qml
 @@ -0,0 +1,445 @@
@@ -481,7 +481,7 @@ index 0000000..c612898
 +    }
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
-index 0cb6313..718c2cd 100644
+index 0cb63137..718c2cd5 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.cpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
 @@ -671,6 +671,11 @@ void DialogsProvider::openDiscDialog()
@@ -497,7 +497,7 @@ index 0cb6313..718c2cd 100644
  {
      if (isSignalConnected(QMetaMethod::fromSignal(&DialogsProvider::networkStreamRequested)))
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
-index ceb11dc..b133683 100644
+index ceb11dc5..b1336835 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.hpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
 @@ -221,6 +221,8 @@ public slots:
@@ -518,7 +518,7 @@ index ceb11dc..b133683 100644
      void updateDialogVisibleChanged();
  #endif
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 84f844e..129ec35 100644
+index 84f844e1..129ec35f 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -338,13 +338,36 @@ void VLCSettings::finishOnboarding(const QString &mediaFolder)
@@ -575,7 +575,7 @@ index 84f844e..129ec35 100644
              {
                  ids.push_back(media->i_id);
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 1ff53b0..1ce9a47 100644
+index 1ff53b01..1ce9a474 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -68,6 +68,16 @@ public:
@@ -596,7 +596,7 @@ index 1ff53b0..1ce9a47 100644
      Q_INVOKABLE QVariantList hotkeys() const;
  
 diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
-index 2400fc1..524ea3e 100644
+index 2400fc17..524ea3e2 100644
 --- a/modules/gui/qt/maininterface/qml/MainInterface.qml
 +++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
 @@ -393,6 +393,35 @@ Item {
@@ -636,7 +636,7 @@ index 2400fc1..524ea3e 100644
          Loader {
              id: onboardingLoader
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index fe44428..21af5a3 100644
+index fe44428f..21af5a33 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -619,6 +619,7 @@ qml_modules += {
@@ -648,7 +648,7 @@ index fe44428..21af5a3 100644
          'dialogs/dialogs/qml/SettingsWindow.qml',
          'dialogs/dialogs/qml/WindowDialog.qml',
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
-index 688cd02..143a29d 100644
+index 688cd02a..143a29de 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -113,23 +113,13 @@ Rectangle {

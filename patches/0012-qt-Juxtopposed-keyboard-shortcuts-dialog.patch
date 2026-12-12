@@ -25,7 +25,7 @@ Adds a QML keyboard shortcuts dialog matching the redesign: hotkeys and global h
  create mode 100644 modules/gui/qt/pixmaps/icons/juxt/edit.svg
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index c5d5f8c..5f848d2 100644
+index c5d5f8c7..5f848d21 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1048,6 +1048,7 @@ libqml_module_dialogs_a_QML = \
@@ -38,7 +38,7 @@ index c5d5f8c..5f848d2 100644
  	dialogs/toolbar/qml/EditorDNDDelegate.qml \
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml b/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml
 new file mode 100644
-index 0000000..be714dd
+index 00000000..be714dd1
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml
 @@ -0,0 +1,744 @@
@@ -787,7 +787,7 @@ index 0000000..be714dd
 +    }
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
-index 74b9d33..0804853 100644
+index 74b9d338..0804853a 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 @@ -96,7 +96,7 @@ QtObject {
@@ -800,7 +800,7 @@ index 74b9d33..0804853 100644
                  { title: qsTr("Skip Amounts"), rows: [
                      { option: "extrashort-jump-size", label: qsTr("Very short skip"), unit: "s" },
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
-index 05a9566..b034600 100644
+index 05a95667..b0346009 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -525,6 +525,9 @@ Item {
@@ -814,7 +814,7 @@ index 05a9566..b034600 100644
              }
          }
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
-index 07e1da4..1a9d1c1 100644
+index 07e1da4b..1a9d1c1b 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.cpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
 @@ -298,6 +298,16 @@ void DialogsProvider::prefsDialog()
@@ -835,7 +835,7 @@ index 07e1da4..1a9d1c1 100644
  {
      if (Q_LIKELY(!m_prefsDialog))
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
-index 8071c96..bf164fd 100644
+index 8071c966..bf164fd5 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.hpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
 @@ -219,6 +219,8 @@ public slots:
@@ -857,7 +857,7 @@ index 8071c96..bf164fd 100644
      void updateDialogVisibleChanged();
  #endif
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 1a1df43..d25e126 100644
+index 1a1df434..d25e1267 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -23,12 +23,15 @@
@@ -959,7 +959,7 @@ index 1a1df43..d25e126 100644
  {
      config_ResetAll();
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 79d09bb..7c75f5e 100644
+index 79d09bb3..7c75f5e6 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -53,6 +53,15 @@ public:
@@ -979,7 +979,7 @@ index 79d09bb..7c75f5e 100644
      Q_INVOKABLE void openConfigFolder() const;
  
 diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
-index 1b5101e..c7f135b 100644
+index 1b5101e9..c7f135b4 100644
 --- a/modules/gui/qt/maininterface/qml/MainInterface.qml
 +++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
 @@ -364,6 +364,39 @@ Item {
@@ -1023,7 +1023,7 @@ index 1b5101e..c7f135b 100644
              active: {
                  const windowVisibility = MainCtx.intfMainWindow.visibility
 diff --git a/modules/gui/qt/menus/menus.cpp b/modules/gui/qt/menus/menus.cpp
-index a86e13b..e851675 100644
+index a86e13b3..e851675d 100644
 --- a/modules/gui/qt/menus/menus.cpp
 +++ b/modules/gui/qt/menus/menus.cpp
 @@ -271,6 +271,10 @@ void VLCMenuBar::ToolsMenu( qt_intf_t *p_intf, QMenu *menu )
@@ -1038,7 +1038,7 @@ index a86e13b..e851675 100644
          ":/menu/preferences.svg", &DialogsProvider::prefsDialog, "Ctrl+P", QAction::PreferencesRole );
  }
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index 52ff1f4..33f57f8 100644
+index 52ff1f46..33f57f87 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -617,6 +617,7 @@ qml_modules += {
@@ -1050,7 +1050,7 @@ index 52ff1f4..33f57f8 100644
          'dialogs/dialogs/qml/WindowDialog.qml',
          'dialogs/toolbar/qml/EditorDNDDelegate.qml',
 diff --git a/modules/gui/qt/pixmaps/VLCIcons.json b/modules/gui/qt/pixmaps/VLCIcons.json
-index 8fa0f30..4f76ee8 100644
+index 8fa0f306..4f76ee8f 100644
 --- a/modules/gui/qt/pixmaps/VLCIcons.json
 +++ b/modules/gui/qt/pixmaps/VLCIcons.json
 @@ -109,6 +109,7 @@
@@ -1090,7 +1090,7 @@ P8-z=8BRODkNH`+^C^&9H
 
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/edit.svg b/modules/gui/qt/pixmaps/icons/juxt/edit.svg
 new file mode 100644
-index 0000000..5586f43
+index 00000000..5586f436
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/edit.svg
 @@ -0,0 +1,25 @@
@@ -1120,7 +1120,7 @@ index 0000000..5586f43
 +  </g>
 +</svg>
 diff --git a/modules/gui/qt/style/vlcicons.hpp b/modules/gui/qt/style/vlcicons.hpp
-index 3a12c58..8a1c328 100644
+index 3a12c58c..8a1c3288 100644
 --- a/modules/gui/qt/style/vlcicons.hpp
 +++ b/modules/gui/qt/style/vlcicons.hpp
 @@ -119,6 +119,7 @@ class VLCIcons : public QObject {

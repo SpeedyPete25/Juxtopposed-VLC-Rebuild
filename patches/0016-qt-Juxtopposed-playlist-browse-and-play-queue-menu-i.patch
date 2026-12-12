@@ -19,7 +19,7 @@ Gives the remaining library and play queue menus the redesign's two-tone orange 
  create mode 100644 modules/gui/qt/pixmaps/menu/juxt_shuffle.svg
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index fcad816..f352bbf 100644
+index fcad8166..f352bbf8 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -910,6 +910,10 @@ libqt_plugin_la_RES = \
@@ -34,7 +34,7 @@ index fcad816..f352bbf 100644
  	pixmaps/menu/juxt_favorite.svg \
  	pixmaps/menu/juxt_folder.svg \
 diff --git a/modules/gui/qt/assets.qrc b/modules/gui/qt/assets.qrc
-index d34e74d..3b18e6f 100644
+index d34e74dd..3b18e6f8 100644
 --- a/modules/gui/qt/assets.qrc
 +++ b/modules/gui/qt/assets.qrc
 @@ -24,6 +24,10 @@
@@ -49,7 +49,7 @@ index d34e74d..3b18e6f 100644
          <file alias="juxt_favorite.svg">pixmaps/menu/juxt_favorite.svg</file>
          <file alias="juxt_folder.svg">pixmaps/menu/juxt_folder.svg</file>
 diff --git a/modules/gui/qt/menus/qml_menu_wrapper.cpp b/modules/gui/qt/menus/qml_menu_wrapper.cpp
-index 072623d..d504738 100644
+index 072623d8..d5047388 100644
 --- a/modules/gui/qt/menus/qml_menu_wrapper.cpp
 +++ b/modules/gui/qt/menus/qml_menu_wrapper.cpp
 @@ -70,6 +70,12 @@ namespace
@@ -271,7 +271,7 @@ index 072623d..d504738 100644
          });
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_add.svg b/modules/gui/qt/pixmaps/menu/juxt_add.svg
 new file mode 100644
-index 0000000..9b78112
+index 00000000..9b78112e
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_add.svg
 @@ -0,0 +1,6 @@
@@ -283,7 +283,7 @@ index 0000000..9b78112
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_add_folder.svg b/modules/gui/qt/pixmaps/menu/juxt_add_folder.svg
 new file mode 100644
-index 0000000..5712120
+index 00000000..5712120d
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_add_folder.svg
 @@ -0,0 +1,7 @@
@@ -296,7 +296,7 @@ index 0000000..5712120
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_export.svg b/modules/gui/qt/pixmaps/menu/juxt_export.svg
 new file mode 100644
-index 0000000..357a2ab
+index 00000000..357a2ab8
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_export.svg
 @@ -0,0 +1,9 @@
@@ -311,7 +311,7 @@ index 0000000..357a2ab
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_shuffle.svg b/modules/gui/qt/pixmaps/menu/juxt_shuffle.svg
 new file mode 100644
-index 0000000..79a5c34
+index 00000000..79a5c345
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_shuffle.svg
 @@ -0,0 +1,6 @@

@@ -104,7 +104,8 @@ left out, as VLC's media library cannot set one. Add Subtitles dialog in place
 of the plain file picker, from the computer: to this file (the subtitle files
 of a folder, ticked and added to what is playing) or to this folder or the
 play queue (each video paired with a subtitle by episode, changeable, and
-remembered so it is added whenever that video plays).
+remembered so it is added whenever that video plays); From OpenSubtitles
+opens VLC's VLSub extension.
 
 Fixes to VLC itself: choice lists (such as the audio stereo mode) keep their
 labels when the audio output restarts, instead of showing raw values like "1";
@@ -116,4 +117,5 @@ setting is not possible since VLC 4 always follows the Windows display
 language),
 subtitle presets and timeline, menu entries VLC has no action for
 (Favorite and Export Playlist for playlists, Go to Source, Add/Edit Subtitle
-and Audio Tracks, Resync), Add Subtitles from OpenSubtitles, light theme, library icons.
+and Audio Tracks, Resync), the OpenSubtitles search inside the Add Subtitles dialog
+(it needs an API key and an account; VLSub does the search), light theme, library icons.

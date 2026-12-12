@@ -12,7 +12,7 @@ Settings > General > Appearance gets an accent color row with the design's orang
  4 files changed, 95 insertions(+), 5 deletions(-)
 
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
-index 0804853..bc35858 100644
+index 0804853a..bc35858a 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 @@ -31,7 +31,8 @@ QtObject {
@@ -26,7 +26,7 @@ index 0804853..bc35858 100644
                  { title: qsTr("Startup"), rows: [
                      { option: "qt-error-dialogs", label: qsTr("Show confirmation and error dialogs") },
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
-index b034600..47a9d8b 100644
+index b0346009..47a9d8b2 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -133,6 +133,8 @@ Item {
@@ -107,7 +107,7 @@ index b034600..47a9d8b 100644
          id: themeControl
  
 diff --git a/modules/gui/qt/style/systempalette.cpp b/modules/gui/qt/style/systempalette.cpp
-index 88ea814..b37bad1 100644
+index 88ea8140..b37bad17 100644
 --- a/modules/gui/qt/style/systempalette.cpp
 +++ b/modules/gui/qt/style/systempalette.cpp
 @@ -303,6 +303,18 @@ SystemPalette::SystemPalette(QObject* parent)
@@ -162,7 +162,7 @@ index 88ea814..b37bad1 100644
  
  ColorSchemeModel::ColorScheme SystemPalette::source() const
 diff --git a/modules/gui/qt/style/systempalette.hpp b/modules/gui/qt/style/systempalette.hpp
-index 788094a..cfd372f 100644
+index 788094ae..cfd372ff 100644
 --- a/modules/gui/qt/style/systempalette.hpp
 +++ b/modules/gui/qt/style/systempalette.hpp
 @@ -169,10 +169,19 @@ public:

@@ -18,7 +18,7 @@ First run now opens the design's onboarding in the main window instead of VLC's 
  create mode 100644 modules/gui/qt/dialogs/dialogs/qml/Onboarding.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 4a3a817..61955cf 100644
+index 4a3a8176..61955cf4 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1077,6 +1077,7 @@ libqml_module_dialogs_a_QML = \
@@ -31,7 +31,7 @@ index 4a3a817..61955cf 100644
  	dialogs/toolbar/qml/EditorDNDDelegate.qml \
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/Onboarding.qml b/modules/gui/qt/dialogs/dialogs/qml/Onboarding.qml
 new file mode 100644
-index 0000000..ed05f9d
+index 00000000..ed05f9d9
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/Onboarding.qml
 @@ -0,0 +1,553 @@
@@ -589,7 +589,7 @@ index 0000000..ed05f9d
 +    }
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
-index 7e57044..669f3de 100644
+index 7e57044e..669f3ded 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -478,7 +478,7 @@ Item {
@@ -636,7 +636,7 @@ index 7e57044..669f3de 100644
  
                      Accessible.role: Accessible.RadioButton
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
-index 1a9d1c1..282dae5 100644
+index 1a9d1c1b..282dae5a 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.cpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
 @@ -325,6 +325,11 @@ void DialogsProvider::classicPrefsDialog()
@@ -652,7 +652,7 @@ index 1a9d1c1..282dae5 100644
      QVLCDialog::setWindowTransientParent(m_firstRunDialog.get(), nullptr, p_intf);
      m_firstRunDialog->show();
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
-index bf164fd..fea8342 100644
+index bf164fd5..fea83423 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.hpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
 @@ -313,6 +313,8 @@ signals:
@@ -665,7 +665,7 @@ index bf164fd..fea8342 100644
      void updateDialogVisibleChanged();
  #endif
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 687d861..efb5b48 100644
+index 687d8615..efb5b481 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -33,6 +33,7 @@
@@ -714,7 +714,7 @@ index 687d861..efb5b48 100644
  {
      vlc_medialibrary_t *ml = vlc_ml_instance_get(m_intf);
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index aa9c968..3c9109e 100644
+index aa9c9688..3c9109eb 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -57,6 +57,13 @@ public:
@@ -732,7 +732,7 @@ index aa9c968..3c9109e 100644
      Q_INVOKABLE QVariantList hotkeys() const;
  
 diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
-index c7f135b..2847f39 100644
+index c7f135b4..2847f391 100644
 --- a/modules/gui/qt/maininterface/qml/MainInterface.qml
 +++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
 @@ -364,6 +364,35 @@ Item {
@@ -772,7 +772,7 @@ index c7f135b..2847f39 100644
          // window it is usually opened from
          Loader {
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index e59aa84..c0bad9c 100644
+index e59aa846..c0bad9cb 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -618,6 +618,7 @@ qml_modules += {

@@ -13,7 +13,7 @@ The library view now blocks clicks and scrolling from reaching the play queue un
  3 files changed, 150 insertions(+), 20 deletions(-)
 
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
-index 1d83651..f5196d7 100644
+index 1d836513..f5196d76 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -22,27 +22,33 @@ import VLC.MainInterface
@@ -274,7 +274,7 @@ index 1d83651..f5196d7 100644
                  text: qsTr("Nothing here yet")
                  color: windowTheme.fg.secondary
 diff --git a/modules/gui/qt/player/qml/SidePanelLibraryRow.qml b/modules/gui/qt/player/qml/SidePanelLibraryRow.qml
-index cef68f0..901f9e7 100644
+index cef68f02..901f9e79 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibraryRow.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibraryRow.qml
 @@ -21,6 +21,7 @@ import QtQuick.Templates as T
@@ -313,7 +313,7 @@ index cef68f0..901f9e7 100644
          return isVideo ? VLCIcons.topbar_video : VLCIcons.album_cover
      }
 diff --git a/modules/gui/qt/player/qml/SidePanelRail.qml b/modules/gui/qt/player/qml/SidePanelRail.qml
-index 9460da2..1a70d4e 100644
+index 9460da2f..1a70d4eb 100644
 --- a/modules/gui/qt/player/qml/SidePanelRail.qml
 +++ b/modules/gui/qt/player/qml/SidePanelRail.qml
 @@ -24,14 +24,14 @@ import VLC.Dialogs

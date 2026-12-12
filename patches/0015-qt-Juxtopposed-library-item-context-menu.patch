@@ -29,7 +29,7 @@ Reorders and renames the media library item menu as in the redesign's file menu 
  create mode 100644 modules/gui/qt/pixmaps/menu/juxt_watched.svg
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index f477712..fcad816 100644
+index f4777123..fcad8166 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -910,6 +910,14 @@ libqt_plugin_la_RES = \
@@ -48,7 +48,7 @@ index f477712..fcad816 100644
  	pixmaps/menu/juxt_hide_ui.svg \
  	pixmaps/menu/juxt_next.svg \
 diff --git a/modules/gui/qt/assets.qrc b/modules/gui/qt/assets.qrc
-index cd29741..d34e74d 100644
+index cd29741b..d34e74dd 100644
 --- a/modules/gui/qt/assets.qrc
 +++ b/modules/gui/qt/assets.qrc
 @@ -24,6 +24,14 @@
@@ -67,7 +67,7 @@ index cd29741..d34e74d 100644
          <file alias="juxt_hide_ui.svg">pixmaps/menu/juxt_hide_ui.svg</file>
          <file alias="juxt_next.svg">pixmaps/menu/juxt_next.svg</file>
 diff --git a/modules/gui/qt/medialibrary/qml/MLContextMenu.qml b/modules/gui/qt/medialibrary/qml/MLContextMenu.qml
-index b29052d..b55ce24 100644
+index b29052df..b55ce24c 100644
 --- a/modules/gui/qt/medialibrary/qml/MLContextMenu.qml
 +++ b/modules/gui/qt/medialibrary/qml/MLContextMenu.qml
 @@ -53,66 +53,85 @@ NativeMenu {
@@ -231,7 +231,7 @@ index b29052d..b55ce24 100644
          return _checkRole(dataList, "isDeletable", true)
      }
 diff --git a/modules/gui/qt/menus/qml_menu_wrapper.cpp b/modules/gui/qt/menus/qml_menu_wrapper.cpp
-index 5a9ae2b..072623d 100644
+index 5a9ae2b2..072623d8 100644
 --- a/modules/gui/qt/menus/qml_menu_wrapper.cpp
 +++ b/modules/gui/qt/menus/qml_menu_wrapper.cpp
 @@ -77,11 +77,19 @@ void StringListMenu::popup(const QPoint &point, const QVariantList &stringList)
@@ -258,7 +258,7 @@ index 5a9ae2b..072623d 100644
      m->popup(point);
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_convert.svg b/modules/gui/qt/pixmaps/menu/juxt_convert.svg
 new file mode 100644
-index 0000000..0536e43
+index 00000000..0536e43c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_convert.svg
 @@ -0,0 +1,6 @@
@@ -270,7 +270,7 @@ index 0000000..0536e43
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_favorite.svg b/modules/gui/qt/pixmaps/menu/juxt_favorite.svg
 new file mode 100644
-index 0000000..559d90e
+index 00000000..559d90eb
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_favorite.svg
 @@ -0,0 +1,5 @@
@@ -281,7 +281,7 @@ index 0000000..559d90e
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_folder.svg b/modules/gui/qt/pixmaps/menu/juxt_folder.svg
 new file mode 100644
-index 0000000..fc691e3
+index 00000000..fc691e3b
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_folder.svg
 @@ -0,0 +1,6 @@
@@ -293,7 +293,7 @@ index 0000000..fc691e3
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_info.svg b/modules/gui/qt/pixmaps/menu/juxt_info.svg
 new file mode 100644
-index 0000000..325c425
+index 00000000..325c4254
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_info.svg
 @@ -0,0 +1,7 @@
@@ -306,7 +306,7 @@ index 0000000..325c425
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_queue.svg b/modules/gui/qt/pixmaps/menu/juxt_queue.svg
 new file mode 100644
-index 0000000..8fc674a
+index 00000000..8fc674ad
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_queue.svg
 @@ -0,0 +1,7 @@
@@ -319,7 +319,7 @@ index 0000000..8fc674a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_source.svg b/modules/gui/qt/pixmaps/menu/juxt_source.svg
 new file mode 100644
-index 0000000..e771e8d
+index 00000000..e771e8d7
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_source.svg
 @@ -0,0 +1,4 @@
@@ -329,7 +329,7 @@ index 0000000..e771e8d
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_stream.svg b/modules/gui/qt/pixmaps/menu/juxt_stream.svg
 new file mode 100644
-index 0000000..db44e99
+index 00000000..db44e99d
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_stream.svg
 @@ -0,0 +1,8 @@
@@ -343,7 +343,7 @@ index 0000000..db44e99
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_watched.svg b/modules/gui/qt/pixmaps/menu/juxt_watched.svg
 new file mode 100644
-index 0000000..850dd68
+index 00000000..850dd687
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_watched.svg
 @@ -0,0 +1,6 @@
@@ -354,7 +354,7 @@ index 0000000..850dd68
 +</g>
 +</svg>
 diff --git a/modules/gui/qt/util/qml/NativeMenu.qml b/modules/gui/qt/util/qml/NativeMenu.qml
-index 7b8ac0b..b95be3a 100644
+index 7b8ac0b1..b95be3ac 100644
 --- a/modules/gui/qt/util/qml/NativeMenu.qml
 +++ b/modules/gui/qt/util/qml/NativeMenu.qml
 @@ -38,6 +38,8 @@ QtObject {

@@ -13,7 +13,7 @@ The audio and subtitle popups become a floating rounded card in the design's men
  5 files changed, 24 insertions(+), 17 deletions(-)
 
 diff --git a/modules/gui/qt/player/qml/TracksListPage.qml b/modules/gui/qt/player/qml/TracksListPage.qml
-index b3f4d2e..8e245c7 100644
+index b3f4d2e2..8e245c72 100644
 --- a/modules/gui/qt/player/qml/TracksListPage.qml
 +++ b/modules/gui/qt/player/qml/TracksListPage.qml
 @@ -187,7 +187,10 @@ RowLayout {
@@ -29,7 +29,7 @@ index b3f4d2e..8e245c7 100644
  
                  Widgets.IconTrackButton {
 diff --git a/modules/gui/qt/player/qml/TracksMenu.qml b/modules/gui/qt/player/qml/TracksMenu.qml
-index d230a83..14c111a 100644
+index d230a837..14c111ad 100644
 --- a/modules/gui/qt/player/qml/TracksMenu.qml
 +++ b/modules/gui/qt/player/qml/TracksMenu.qml
 @@ -37,9 +37,12 @@ T.Popup {
@@ -73,7 +73,7 @@ index d230a83..14c111a 100644
  
      contentItem: T.StackView {
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml b/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml
-index 3a96fe9..ec24352 100644
+index 3a96fe9e..ec24352b 100644
 --- a/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml
 @@ -68,8 +68,9 @@ Widgets.IconToolButton {
@@ -89,7 +89,7 @@ index 3a96fe9..ec24352 100644
  
              focus: true
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/LangButton.qml b/modules/gui/qt/player/qml/controlbarcontrols/LangButton.qml
-index d858c7e..57417b5 100644
+index d858c7eb..57417b54 100644
 --- a/modules/gui/qt/player/qml/controlbarcontrols/LangButton.qml
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/LangButton.qml
 @@ -65,8 +65,9 @@ Widgets.IconToolButton {
@@ -105,7 +105,7 @@ index d858c7e..57417b5 100644
  
              focus: true
 diff --git a/modules/gui/qt/style/VLCStyle.qml b/modules/gui/qt/style/VLCStyle.qml
-index d3e5e4a..2fe9282 100644
+index d3e5e4a7..2fe92825 100644
 --- a/modules/gui/qt/style/VLCStyle.qml
 +++ b/modules/gui/qt/style/VLCStyle.qml
 @@ -349,6 +349,9 @@ QtObject {

@@ -17,7 +17,7 @@ Open Network Stream is now the design's dialog instead of the network tab of the
  create mode 100644 modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 61955cf..348403e 100644
+index 61955cf4..348403e2 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1077,6 +1077,7 @@ libqml_module_dialogs_a_QML = \
@@ -30,7 +30,7 @@ index 61955cf..348403e 100644
  	dialogs/dialogs/qml/WindowDialog.qml \
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml
 new file mode 100644
-index 0000000..318d115
+index 00000000..318d115a
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/NetworkStreamDialog.qml
 @@ -0,0 +1,327 @@
@@ -362,7 +362,7 @@ index 0000000..318d115
 +    }
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
-index 282dae5..0cb6313 100644
+index 282dae5a..0cb63137 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.cpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
 @@ -673,6 +673,11 @@ void DialogsProvider::openDiscDialog()
@@ -378,7 +378,7 @@ index 282dae5..0cb6313 100644
  }
  void DialogsProvider::openCaptureDialog()
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
-index fea8342..ceb11dc 100644
+index fea83423..ceb11dc5 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.hpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
 @@ -315,6 +315,8 @@ signals:
@@ -391,7 +391,7 @@ index fea8342..ceb11dc 100644
      void updateDialogVisibleChanged();
  #endif
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index efb5b48..84f844e 100644
+index efb5b481..84f844e1 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -26,6 +26,8 @@
@@ -443,7 +443,7 @@ index efb5b48..84f844e 100644
  {
      vlc_medialibrary_t *ml = vlc_ml_instance_get(m_intf);
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 3c9109e..1ff53b0 100644
+index 3c9109eb..1ff53b01 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -64,6 +64,10 @@ public:
@@ -458,7 +458,7 @@ index 3c9109e..1ff53b0 100644
      Q_INVOKABLE QVariantList hotkeys() const;
  
 diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
-index 2847f39..2400fc1 100644
+index 2847f391..2400fc17 100644
 --- a/modules/gui/qt/maininterface/qml/MainInterface.qml
 +++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
 @@ -364,6 +364,35 @@ Item {
@@ -498,7 +498,7 @@ index 2847f39..2400fc1 100644
          Loader {
              id: onboardingLoader
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index c0bad9c..fe44428 100644
+index c0bad9cb..fe44428f 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -618,6 +618,7 @@ qml_modules += {

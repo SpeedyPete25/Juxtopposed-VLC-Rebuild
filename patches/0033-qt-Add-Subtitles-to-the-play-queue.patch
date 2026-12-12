@@ -11,7 +11,7 @@ Add Subtitles gets its third target, To This Playlist: each item of the play que
  3 files changed, 56 insertions(+), 12 deletions(-)
 
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
-index 6dda08b..cec3ad3 100644
+index 6dda08bb..cec3ad37 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 @@ -31,14 +31,15 @@ import VLC.Dialogs
@@ -130,7 +130,7 @@ index 6dda08b..cec3ad3 100644
                  onClicked: root.save()
              }
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 0d3d06f..543ea86 100644
+index 0d3d06fa..543ea865 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -42,6 +42,7 @@
@@ -179,7 +179,7 @@ index 0d3d06f..543ea86 100644
  {
      // one of VLC's own extension lists ("*.srt;*.ass;...")
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 6934221..2767887 100644
+index 6934221f..27678871 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -83,6 +83,9 @@ public:

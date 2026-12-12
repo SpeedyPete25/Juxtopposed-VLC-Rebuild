@@ -12,7 +12,7 @@ Rounder grid covers (8px, 12px on video thumbnails) and 16px regular titles set 
  4 files changed, 55 insertions(+), 16 deletions(-)
 
 diff --git a/modules/gui/qt/medialibrary/qml/VideoGridItem.qml b/modules/gui/qt/medialibrary/qml/VideoGridItem.qml
-index c106901..1415e24 100644
+index c1069010..1415e248 100644
 --- a/modules/gui/qt/medialibrary/qml/VideoGridItem.qml
 +++ b/modules/gui/qt/medialibrary/qml/VideoGridItem.qml
 @@ -43,17 +43,13 @@ Widgets.GridItem {
@@ -63,7 +63,7 @@ index c106901..1415e24 100644
  
          radius: root.pictureRadius
 diff --git a/modules/gui/qt/style/VLCStyle.qml b/modules/gui/qt/style/VLCStyle.qml
-index 2ddb194..98c6d64 100644
+index 2ddb1942..98c6d64a 100644
 --- a/modules/gui/qt/style/VLCStyle.qml
 +++ b/modules/gui/qt/style/VLCStyle.qml
 @@ -203,7 +203,9 @@ QtObject {
@@ -90,7 +90,7 @@ index 2ddb194..98c6d64 100644
      readonly property int gridItemSubtitle_topMargin: margin_xsmall - margin_xxxsmall
      readonly property int gridItemSubtitle_height: fontHeight_normal
 diff --git a/modules/gui/qt/widgets/qml/GridItem.qml b/modules/gui/qt/widgets/qml/GridItem.qml
-index bf6661a..8e37870 100644
+index bf6661af..8e378708 100644
 --- a/modules/gui/qt/widgets/qml/GridItem.qml
 +++ b/modules/gui/qt/widgets/qml/GridItem.qml
 @@ -45,6 +45,9 @@ T.ItemDelegate {
@@ -118,7 +118,7 @@ index bf6661a..8e37870 100644
          }
  
 diff --git a/modules/gui/qt/widgets/qml/VideoProgressBar.qml b/modules/gui/qt/widgets/qml/VideoProgressBar.qml
-index f10918b..b8d5528 100644
+index f10918b3..b8d5528a 100644
 --- a/modules/gui/qt/widgets/qml/VideoProgressBar.qml
 +++ b/modules/gui/qt/widgets/qml/VideoProgressBar.qml
 @@ -31,6 +31,9 @@ Item {

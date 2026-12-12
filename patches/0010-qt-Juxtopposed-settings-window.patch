@@ -41,7 +41,7 @@ VLCSettings (VLC.Dialogs) gives QML access to any VLC option: its value, type, t
  create mode 100644 modules/gui/qt/pixmaps/icons/juxt/privacy.svg
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 5034ddd..fc3fca4 100644
+index 5034ddd0..fc3fca40 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -147,6 +147,8 @@ libqt_plugin_la_SOURCES = \
@@ -73,7 +73,7 @@ index 5034ddd..fc3fca4 100644
  	dialogs/toolbar/qml/EditorDNDView.qml\
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 new file mode 100644
-index 0000000..74b9d33
+index 00000000..74b9d338
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 @@ -0,0 +1,314 @@
@@ -393,7 +393,7 @@ index 0000000..74b9d33
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 new file mode 100644
-index 0000000..be7d3a6
+index 00000000..be7d3a6e
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -0,0 +1,613 @@
@@ -1012,7 +1012,7 @@ index 0000000..be7d3a6
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml
 new file mode 100644
-index 0000000..213e7cf
+index 00000000..213e7cf2
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml
 @@ -0,0 +1,467 @@
@@ -1484,7 +1484,7 @@ index 0000000..213e7cf
 +    }
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
-index 1cbecc9..07e1da4 100644
+index 1cbecc96..07e1da4b 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.cpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
 @@ -67,6 +67,7 @@
@@ -1513,7 +1513,7 @@ index 1cbecc9..07e1da4 100644
      if (Q_LIKELY(!m_prefsDialog))
      {
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
-index 950cac7..8071c96 100644
+index 950cac71..8071c966 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.hpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
 @@ -216,6 +216,9 @@ public slots:
@@ -1537,7 +1537,7 @@ index 950cac7..8071c96 100644
  #endif
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 new file mode 100644
-index 0000000..1a1df43
+index 00000000..1a1df434
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -0,0 +1,267 @@
@@ -1810,7 +1810,7 @@ index 0000000..1a1df43
 +}
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 new file mode 100644
-index 0000000..79d09bb
+index 00000000..79d09bb3
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -0,0 +1,70 @@
@@ -1885,7 +1885,7 @@ index 0000000..79d09bb
 +
 +#endif
 diff --git a/modules/gui/qt/maininterface/mainui.cpp b/modules/gui/qt/maininterface/mainui.cpp
-index 304e751..84eebab 100644
+index 304e7519..84eebabc 100644
 --- a/modules/gui/qt/maininterface/mainui.cpp
 +++ b/modules/gui/qt/maininterface/mainui.cpp
 @@ -41,6 +41,7 @@
@@ -1906,7 +1906,7 @@ index 304e751..84eebab 100644
          qmlRegisterModule(uri, versionMajor, versionMinor);
          qmlProtectModule(uri, versionMajor);
 diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
-index fed85fb..1b5101e 100644
+index fed85fba..1b5101e9 100644
 --- a/modules/gui/qt/maininterface/qml/MainInterface.qml
 +++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
 @@ -335,6 +335,35 @@ Item {
@@ -1946,7 +1946,7 @@ index fed85fb..1b5101e 100644
              active: {
                  const windowVisibility = MainCtx.intfMainWindow.visibility
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index 89a2952..4b82fe1 100644
+index 89a29527..4b82fe13 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -61,6 +61,7 @@ moc_headers = files(
@@ -1977,7 +1977,7 @@ index 89a2952..4b82fe1 100644
          'dialogs/toolbar/qml/EditorDNDDelegate.qml',
          'dialogs/toolbar/qml/EditorDNDView.qml',
 diff --git a/modules/gui/qt/pixmaps/VLCIcons.json b/modules/gui/qt/pixmaps/VLCIcons.json
-index 1618f05..8fa0f30 100644
+index 1618f05c..8fa0f306 100644
 --- a/modules/gui/qt/pixmaps/VLCIcons.json
 +++ b/modules/gui/qt/pixmaps/VLCIcons.json
 @@ -104,6 +104,11 @@
@@ -2033,7 +2033,7 @@ Rle@yCcu?%$5cZvs0RW;-apV91
 
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/interface_cursor.svg b/modules/gui/qt/pixmaps/icons/juxt/interface_cursor.svg
 new file mode 100644
-index 0000000..e3e26f9
+index 00000000..e3e26f9b
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/interface_cursor.svg
 @@ -0,0 +1,34 @@
@@ -2073,7 +2073,7 @@ index 0000000..e3e26f9
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/keyboard.svg b/modules/gui/qt/pixmaps/icons/juxt/keyboard.svg
 new file mode 100644
-index 0000000..ee42a32
+index 00000000..ee42a328
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/keyboard.svg
 @@ -0,0 +1,66 @@
@@ -2145,7 +2145,7 @@ index 0000000..ee42a32
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/plugins.svg b/modules/gui/qt/pixmaps/icons/juxt/plugins.svg
 new file mode 100644
-index 0000000..aaa41da
+index 00000000..aaa41daf
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/plugins.svg
 @@ -0,0 +1,30 @@
@@ -2181,7 +2181,7 @@ index 0000000..aaa41da
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/preferences.svg b/modules/gui/qt/pixmaps/icons/juxt/preferences.svg
 new file mode 100644
-index 0000000..54bd230
+index 00000000..54bd2303
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/preferences.svg
 @@ -0,0 +1,50 @@
@@ -2237,7 +2237,7 @@ index 0000000..54bd230
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/privacy.svg b/modules/gui/qt/pixmaps/icons/juxt/privacy.svg
 new file mode 100644
-index 0000000..67a49da
+index 00000000..67a49da5
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/privacy.svg
 @@ -0,0 +1,30 @@
@@ -2272,7 +2272,7 @@ index 0000000..67a49da
 +  </g>
 +</svg>
 diff --git a/modules/gui/qt/style/vlcicons.hpp b/modules/gui/qt/style/vlcicons.hpp
-index d254ebd..3a12c58 100644
+index d254ebd7..3a12c58c 100644
 --- a/modules/gui/qt/style/vlcicons.hpp
 +++ b/modules/gui/qt/style/vlcicons.hpp
 @@ -114,6 +114,11 @@ class VLCIcons : public QObject {
@@ -2300,7 +2300,7 @@ index d254ebd..3a12c58 100644
  };
  
 diff --git a/modules/gui/qt/util/color_scheme_model.cpp b/modules/gui/qt/util/color_scheme_model.cpp
-index 1196d7b..ce44079 100644
+index 1196d7b1..ce440794 100644
 --- a/modules/gui/qt/util/color_scheme_model.cpp
 +++ b/modules/gui/qt/util/color_scheme_model.cpp
 @@ -100,6 +100,18 @@ QVector<ColorSchemeModel::Item> ColorSchemeModel::getSchemes() const
@@ -2323,7 +2323,7 @@ index 1196d7b..ce44079 100644
  {
      return m_list[m_currentIndex].scheme;
 diff --git a/modules/gui/qt/util/color_scheme_model.hpp b/modules/gui/qt/util/color_scheme_model.hpp
-index fc66170..e792dc6 100644
+index fc661702..e792dc60 100644
 --- a/modules/gui/qt/util/color_scheme_model.hpp
 +++ b/modules/gui/qt/util/color_scheme_model.hpp
 @@ -60,6 +60,9 @@ public:

@@ -9,7 +9,7 @@ Settings row labels no longer shrink to nothing in a narrow window. A label now 
  1 file changed, 24 insertions(+), 9 deletions(-)
 
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
-index 2dd9041..7e57044 100644
+index 2dd90414..7e57044e 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -42,6 +42,12 @@ Item {

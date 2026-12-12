@@ -12,7 +12,7 @@ Settings > Extensions now lists every installed extension, each with an info ico
  4 files changed, 113 insertions(+), 5 deletions(-)
 
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
-index bc35858..a5e32a2 100644
+index bc35858a..a5e32a2f 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsPages.qml
 @@ -18,6 +18,7 @@
@@ -45,7 +45,7 @@ index bc35858..a5e32a2 100644
              ],
              advanced: []
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
-index 47a9d8b..2dd9041 100644
+index 47a9d8b2..2dd90414 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -107,7 +107,8 @@ Item {
@@ -94,7 +94,7 @@ index 47a9d8b..2dd9041 100644
                  case "openConfigFolder":
                      VLCSettings.openConfigFolder()
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 9d370ee..687d861 100644
+index 9d370ee1..687d8615 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -25,6 +25,7 @@
@@ -199,7 +199,7 @@ index 9d370ee..687d861 100644
  {
      vlc_medialibrary_t *ml = vlc_ml_instance_get(m_intf);
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 3007df6..aa9c968 100644
+index 3007df61..aa9c9688 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -77,13 +77,23 @@ public:

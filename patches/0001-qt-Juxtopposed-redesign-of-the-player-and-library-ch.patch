@@ -135,7 +135,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 modules/gui/qt/pixmaps/juxt/volume_track.svg
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index df7bb49..22f2a01 100644
+index df7bb495..22f2a01e 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -791,6 +791,11 @@ ui_%.h: %.ui
@@ -151,7 +151,7 @@ index df7bb49..22f2a01 100644
  	pixmaps/addons/addon_broken.svg \
  	pixmaps/addons/addon_blue.svg \
 diff --git a/modules/gui/qt/assets.qrc b/modules/gui/qt/assets.qrc
-index 0661fdf..a83812b 100644
+index 0661fdff..a83812b5 100644
 --- a/modules/gui/qt/assets.qrc
 +++ b/modules/gui/qt/assets.qrc
 @@ -100,6 +100,13 @@
@@ -169,7 +169,7 @@ index 0661fdf..a83812b 100644
      <qresource prefix="/prefsmenu">
          <file alias="advprefs_audio.svg">pixmaps/prefs/advprefs_audio.svg</file>
 diff --git a/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp b/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp
-index c27f44b..77f365b 100644
+index c27f44b4..77f365be 100644
 --- a/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp
 +++ b/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp
 @@ -102,22 +102,18 @@ decltype (ControlbarProfileModel::m_defaults)
@@ -234,7 +234,7 @@ index c27f44b..77f365b 100644
                              }
                          }
 diff --git a/modules/gui/qt/maininterface/mainctx.cpp b/modules/gui/qt/maininterface/mainctx.cpp
-index b956e11..f6d5985 100644
+index b956e118..f6d5985b 100644
 --- a/modules/gui/qt/maininterface/mainctx.cpp
 +++ b/modules/gui/qt/maininterface/mainctx.cpp
 @@ -494,7 +494,7 @@ void MainCtx::loadFromSettingsImpl(const bool callSignals)
@@ -247,7 +247,7 @@ index b956e11..f6d5985 100644
  
      /* user interface scale factor */
 diff --git a/modules/gui/qt/maininterface/qml/LocalTopbar.qml b/modules/gui/qt/maininterface/qml/LocalTopbar.qml
-index 2e22b84..6b46299 100644
+index 2e22b845..6b462991 100644
 --- a/modules/gui/qt/maininterface/qml/LocalTopbar.qml
 +++ b/modules/gui/qt/maininterface/qml/LocalTopbar.qml
 @@ -26,6 +26,7 @@ import QtQuick.Window
@@ -410,7 +410,7 @@ index 2e22b84..6b46299 100644
          }
  
 diff --git a/modules/gui/qt/maininterface/qml/MainDisplay.qml b/modules/gui/qt/maininterface/qml/MainDisplay.qml
-index fb6c8eb..c613366 100644
+index fb6c8eb0..c6133666 100644
 --- a/modules/gui/qt/maininterface/qml/MainDisplay.qml
 +++ b/modules/gui/qt/maininterface/qml/MainDisplay.qml
 @@ -207,6 +207,12 @@ FocusScope {
@@ -462,7 +462,7 @@ index fb6c8eb..c613366 100644
              NavigationBarContextMenu {
                  id: navigationBarContextMenu
 diff --git a/modules/gui/qt/pixmaps/VLCIcons.json b/modules/gui/qt/pixmaps/VLCIcons.json
-index aedd25e..aba47fb 100644
+index aedd25e5..aba47fb3 100644
 --- a/modules/gui/qt/pixmaps/VLCIcons.json
 +++ b/modules/gui/qt/pixmaps/VLCIcons.json
 @@ -4,95 +4,95 @@
@@ -801,7 +801,7 @@ UFIK;Rp$q)VVxTg40`epO3$u3lIsgCw
 
 diff --git a/modules/gui/qt/pixmaps/fonts/Inter-LICENSE.txt b/modules/gui/qt/pixmaps/fonts/Inter-LICENSE.txt
 new file mode 100644
-index 0000000..9b2ca37
+index 00000000..9b2ca37b
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/fonts/Inter-LICENSE.txt
 @@ -0,0 +1,92 @@
@@ -13167,7 +13167,7 @@ HcmV?d00001
 
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/add.svg b/modules/gui/qt/pixmaps/icons/juxt/add.svg
 new file mode 100644
-index 0000000..2da039e
+index 00000000..2da039e2
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/add.svg
 @@ -0,0 +1,28 @@
@@ -13201,7 +13201,7 @@ index 0000000..2da039e
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/album_cover.svg b/modules/gui/qt/pixmaps/icons/juxt/album_cover.svg
 new file mode 100644
-index 0000000..7c7866a
+index 00000000..7c7866a9
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/album_cover.svg
 @@ -0,0 +1,24 @@
@@ -13231,7 +13231,7 @@ index 0000000..7c7866a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/audiosub.svg b/modules/gui/qt/pixmaps/icons/juxt/audiosub.svg
 new file mode 100644
-index 0000000..93cdce0
+index 00000000..93cdce05
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/audiosub.svg
 @@ -0,0 +1,32 @@
@@ -13269,7 +13269,7 @@ index 0000000..93cdce0
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/back.svg b/modules/gui/qt/pixmaps/icons/juxt/back.svg
 new file mode 100644
-index 0000000..106dac3
+index 00000000..106dac32
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/back.svg
 @@ -0,0 +1,24 @@
@@ -13299,7 +13299,7 @@ index 0000000..106dac3
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/breadcrumb_prev.svg b/modules/gui/qt/pixmaps/icons/juxt/breadcrumb_prev.svg
 new file mode 100644
-index 0000000..99c7fa2
+index 00000000..99c7fa2a
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/breadcrumb_prev.svg
 @@ -0,0 +1,24 @@
@@ -13329,7 +13329,7 @@ index 0000000..99c7fa2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/clear.svg b/modules/gui/qt/pixmaps/icons/juxt/clear.svg
 new file mode 100644
-index 0000000..807f450
+index 00000000..807f4504
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/clear.svg
 @@ -0,0 +1,28 @@
@@ -13363,7 +13363,7 @@ index 0000000..807f450
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/close.svg b/modules/gui/qt/pixmaps/icons/juxt/close.svg
 new file mode 100644
-index 0000000..807f450
+index 00000000..807f4504
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/close.svg
 @@ -0,0 +1,28 @@
@@ -13397,7 +13397,7 @@ index 0000000..807f450
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/effect_filter.svg b/modules/gui/qt/pixmaps/icons/juxt/effect_filter.svg
 new file mode 100644
-index 0000000..bcdb4da
+index 00000000..bcdb4da9
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/effect_filter.svg
 @@ -0,0 +1,35 @@
@@ -13438,7 +13438,7 @@ index 0000000..bcdb4da
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/ellipsis.svg b/modules/gui/qt/pixmaps/icons/juxt/ellipsis.svg
 new file mode 100644
-index 0000000..d988997
+index 00000000..d988997c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/ellipsis.svg
 @@ -0,0 +1,32 @@
@@ -13476,7 +13476,7 @@ index 0000000..d988997
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/folder.svg b/modules/gui/qt/pixmaps/icons/juxt/folder.svg
 new file mode 100644
-index 0000000..227fd03
+index 00000000..227fd031
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/folder.svg
 @@ -0,0 +1,24 @@
@@ -13506,7 +13506,7 @@ index 0000000..227fd03
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/fullscreen.svg b/modules/gui/qt/pixmaps/icons/juxt/fullscreen.svg
 new file mode 100644
-index 0000000..90b0178
+index 00000000..90b01783
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/fullscreen.svg
 @@ -0,0 +1,24 @@
@@ -13536,7 +13536,7 @@ index 0000000..90b0178
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/history.svg b/modules/gui/qt/pixmaps/icons/juxt/history.svg
 new file mode 100644
-index 0000000..6897267
+index 00000000..68972676
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/history.svg
 @@ -0,0 +1,34 @@
@@ -13576,7 +13576,7 @@ index 0000000..6897267
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/home.svg b/modules/gui/qt/pixmaps/icons/juxt/home.svg
 new file mode 100644
-index 0000000..5b3a038
+index 00000000..5b3a0384
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/home.svg
 @@ -0,0 +1,29 @@
@@ -13611,7 +13611,7 @@ index 0000000..5b3a038
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_left_24.svg b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_left_24.svg
 new file mode 100644
-index 0000000..99c7fa2
+index 00000000..99c7fa2a
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_left_24.svg
 @@ -0,0 +1,24 @@
@@ -13641,7 +13641,7 @@ index 0000000..99c7fa2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_right_24.svg b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_right_24.svg
 new file mode 100644
-index 0000000..8620df1
+index 00000000..8620df1f
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_right_24.svg
 @@ -0,0 +1,24 @@
@@ -13671,7 +13671,7 @@ index 0000000..8620df1
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/list.svg b/modules/gui/qt/pixmaps/icons/juxt/list.svg
 new file mode 100644
-index 0000000..92a1437
+index 00000000..92a14376
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/list.svg
 @@ -0,0 +1,36 @@
@@ -13713,7 +13713,7 @@ index 0000000..92a1437
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/lists.svg b/modules/gui/qt/pixmaps/icons/juxt/lists.svg
 new file mode 100644
-index 0000000..13f705e
+index 00000000..13f705e2
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/lists.svg
 @@ -0,0 +1,44 @@
@@ -13763,7 +13763,7 @@ index 0000000..13f705e
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/more.svg b/modules/gui/qt/pixmaps/icons/juxt/more.svg
 new file mode 100644
-index 0000000..d988997
+index 00000000..d988997c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/more.svg
 @@ -0,0 +1,32 @@
@@ -13801,7 +13801,7 @@ index 0000000..d988997
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/next.svg b/modules/gui/qt/pixmaps/icons/juxt/next.svg
 new file mode 100644
-index 0000000..43e0f4e
+index 00000000..43e0f4e9
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/next.svg
 @@ -0,0 +1,42 @@
@@ -13849,7 +13849,7 @@ index 0000000..43e0f4e
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/panel_left.svg b/modules/gui/qt/pixmaps/icons/juxt/panel_left.svg
 new file mode 100644
-index 0000000..6f9a780
+index 00000000..6f9a780d
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/panel_left.svg
 @@ -0,0 +1,29 @@
@@ -13884,7 +13884,7 @@ index 0000000..6f9a780
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/pause_filled.svg b/modules/gui/qt/pixmaps/icons/juxt/pause_filled.svg
 new file mode 100644
-index 0000000..8c20735
+index 00000000..8c20735d
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/pause_filled.svg
 @@ -0,0 +1,48 @@
@@ -13938,7 +13938,7 @@ index 0000000..8c20735
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/play.svg b/modules/gui/qt/pixmaps/icons/juxt/play.svg
 new file mode 100644
-index 0000000..c260aa2
+index 00000000..c260aa2c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/play.svg
 @@ -0,0 +1,37 @@
@@ -13981,7 +13981,7 @@ index 0000000..c260aa2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/play_filled.svg b/modules/gui/qt/pixmaps/icons/juxt/play_filled.svg
 new file mode 100644
-index 0000000..c260aa2
+index 00000000..c260aa2c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/play_filled.svg
 @@ -0,0 +1,37 @@
@@ -14024,7 +14024,7 @@ index 0000000..c260aa2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/playlist.svg b/modules/gui/qt/pixmaps/icons/juxt/playlist.svg
 new file mode 100644
-index 0000000..12ba739
+index 00000000..12ba7394
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/playlist.svg
 @@ -0,0 +1,43 @@
@@ -14073,7 +14073,7 @@ index 0000000..12ba739
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/previous.svg b/modules/gui/qt/pixmaps/icons/juxt/previous.svg
 new file mode 100644
-index 0000000..5ef129f
+index 00000000..5ef129f6
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/previous.svg
 @@ -0,0 +1,42 @@
@@ -14121,7 +14121,7 @@ index 0000000..5ef129f
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/search.svg b/modules/gui/qt/pixmaps/icons/juxt/search.svg
 new file mode 100644
-index 0000000..f7c67b2
+index 00000000..f7c67b2e
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/search.svg
 @@ -0,0 +1,24 @@
@@ -14151,7 +14151,7 @@ index 0000000..f7c67b2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/settings.svg b/modules/gui/qt/pixmaps/icons/juxt/settings.svg
 new file mode 100644
-index 0000000..3a9301a
+index 00000000..3a9301a6
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/settings.svg
 @@ -0,0 +1,28 @@
@@ -14185,7 +14185,7 @@ index 0000000..3a9301a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/skip_back.svg b/modules/gui/qt/pixmaps/icons/juxt/skip_back.svg
 new file mode 100644
-index 0000000..b05b46b
+index 00000000..b05b46ba
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/skip_back.svg
 @@ -0,0 +1,34 @@
@@ -14225,7 +14225,7 @@ index 0000000..b05b46b
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/stream.svg b/modules/gui/qt/pixmaps/icons/juxt/stream.svg
 new file mode 100644
-index 0000000..2b58123
+index 00000000..2b581233
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/stream.svg
 @@ -0,0 +1,37 @@
@@ -14268,7 +14268,7 @@ index 0000000..2b58123
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/topbar_music.svg b/modules/gui/qt/pixmaps/icons/juxt/topbar_music.svg
 new file mode 100644
-index 0000000..21e70a8
+index 00000000..21e70a84
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/topbar_music.svg
 @@ -0,0 +1,39 @@
@@ -14313,7 +14313,7 @@ index 0000000..21e70a8
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/topbar_network.svg b/modules/gui/qt/pixmaps/icons/juxt/topbar_network.svg
 new file mode 100644
-index 0000000..2b58123
+index 00000000..2b581233
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/topbar_network.svg
 @@ -0,0 +1,37 @@
@@ -14356,7 +14356,7 @@ index 0000000..2b58123
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/topbar_sort.svg b/modules/gui/qt/pixmaps/icons/juxt/topbar_sort.svg
 new file mode 100644
-index 0000000..b3741ee
+index 00000000..b3741ee7
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/topbar_sort.svg
 @@ -0,0 +1,28 @@
@@ -14390,7 +14390,7 @@ index 0000000..b3741ee
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/topbar_video.svg b/modules/gui/qt/pixmaps/icons/juxt/topbar_video.svg
 new file mode 100644
-index 0000000..a68819a
+index 00000000..a68819a3
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/topbar_video.svg
 @@ -0,0 +1,24 @@
@@ -14420,7 +14420,7 @@ index 0000000..a68819a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/visualization.svg b/modules/gui/qt/pixmaps/icons/juxt/visualization.svg
 new file mode 100644
-index 0000000..5964219
+index 00000000..59642190
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/visualization.svg
 @@ -0,0 +1,40 @@
@@ -14466,7 +14466,7 @@ index 0000000..5964219
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/volume_high.svg b/modules/gui/qt/pixmaps/icons/juxt/volume_high.svg
 new file mode 100644
-index 0000000..cf28cc6
+index 00000000..cf28cc6e
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/volume_high.svg
 @@ -0,0 +1,42 @@
@@ -14514,7 +14514,7 @@ index 0000000..cf28cc6
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/volume_low.svg b/modules/gui/qt/pixmaps/icons/juxt/volume_low.svg
 new file mode 100644
-index 0000000..8bcdb6a
+index 00000000..8bcdb6a7
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/volume_low.svg
 @@ -0,0 +1,34 @@
@@ -14554,7 +14554,7 @@ index 0000000..8bcdb6a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/volume_medium.svg b/modules/gui/qt/pixmaps/icons/juxt/volume_medium.svg
 new file mode 100644
-index 0000000..8bcdb6a
+index 00000000..8bcdb6a7
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/volume_medium.svg
 @@ -0,0 +1,34 @@
@@ -14594,7 +14594,7 @@ index 0000000..8bcdb6a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/window_close.svg b/modules/gui/qt/pixmaps/icons/juxt/window_close.svg
 new file mode 100644
-index 0000000..807f450
+index 00000000..807f4504
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/window_close.svg
 @@ -0,0 +1,28 @@
@@ -14628,7 +14628,7 @@ index 0000000..807f450
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/window_maximize.svg b/modules/gui/qt/pixmaps/icons/juxt/window_maximize.svg
 new file mode 100644
-index 0000000..2eb425c
+index 00000000..2eb425c6
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/window_maximize.svg
 @@ -0,0 +1,24 @@
@@ -14658,7 +14658,7 @@ index 0000000..2eb425c
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/window_minimize.svg b/modules/gui/qt/pixmaps/icons/juxt/window_minimize.svg
 new file mode 100644
-index 0000000..23ce2ba
+index 00000000..23ce2bac
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/window_minimize.svg
 @@ -0,0 +1,24 @@
@@ -14688,7 +14688,7 @@ index 0000000..23ce2ba
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/juxt/volume_fill.svg b/modules/gui/qt/pixmaps/juxt/volume_fill.svg
 new file mode 100644
-index 0000000..1c44777
+index 00000000..1c447776
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/juxt/volume_fill.svg
 @@ -0,0 +1,14 @@
@@ -14708,7 +14708,7 @@ index 0000000..1c44777
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/juxt/volume_track.svg b/modules/gui/qt/pixmaps/juxt/volume_track.svg
 new file mode 100644
-index 0000000..5143e76
+index 00000000..5143e766
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/juxt/volume_track.svg
 @@ -0,0 +1,3 @@
@@ -14716,7 +14716,7 @@ index 0000000..5143e76
 +<path id="Rectangle 6" d="M3.59756 19.0454C1.55468 18.8388 0 17.119 0 15.0657V12.2975C0 10.2442 1.55467 8.52441 3.59756 8.31783L85.6982 0.0155207C87.4654 -0.163183 89 1.2241 89 3.0003V24.363C89 26.1392 87.4654 27.5264 85.6982 27.3477L3.59756 19.0454Z" fill="#090909"/>
 +</svg>
 diff --git a/modules/gui/qt/player/qml/ControlBar.qml b/modules/gui/qt/player/qml/ControlBar.qml
-index 0016705..2f60319 100644
+index 00167058..2f603190 100644
 --- a/modules/gui/qt/player/qml/ControlBar.qml
 +++ b/modules/gui/qt/player/qml/ControlBar.qml
 @@ -34,7 +34,8 @@ T.Pane {
@@ -14827,7 +14827,7 @@ index 0016705..2f60319 100644
                                                       : VLCStyle.controlLayoutHeight
  
 diff --git a/modules/gui/qt/player/qml/Player.qml b/modules/gui/qt/player/qml/Player.qml
-index e6688db..d86d906 100644
+index e6688db2..d86d9067 100644
 --- a/modules/gui/qt/player/qml/Player.qml
 +++ b/modules/gui/qt/player/qml/Player.qml
 @@ -302,6 +302,21 @@ FocusScope {
@@ -14878,7 +14878,7 @@ index e6688db..d86d906 100644
                      return 0.7
                  } else {
 diff --git a/modules/gui/qt/player/qml/PlayerControlLayout.qml b/modules/gui/qt/player/qml/PlayerControlLayout.qml
-index ec9cd45..644137d 100644
+index ec9cd458..644137d1 100644
 --- a/modules/gui/qt/player/qml/PlayerControlLayout.qml
 +++ b/modules/gui/qt/player/qml/PlayerControlLayout.qml
 @@ -36,6 +36,11 @@ FocusScope {
@@ -14929,7 +14929,7 @@ index ec9cd45..644137d 100644
  
              ControlRepeater {
 diff --git a/modules/gui/qt/player/qml/SliderBar.qml b/modules/gui/qt/player/qml/SliderBar.qml
-index 4de1bc7..bdf8a4d 100644
+index 4de1bc7d..bdf8a4d3 100644
 --- a/modules/gui/qt/player/qml/SliderBar.qml
 +++ b/modules/gui/qt/player/qml/SliderBar.qml
 @@ -44,6 +44,13 @@ T.ProgressBar {
@@ -15036,7 +15036,7 @@ index 4de1bc7..bdf8a4d 100644
                 : "hidden"
      }
 diff --git a/modules/gui/qt/player/qml/TopBar.qml b/modules/gui/qt/player/qml/TopBar.qml
-index eea8a0e..a99032a 100644
+index eea8a0e7..a99032a2 100644
 --- a/modules/gui/qt/player/qml/TopBar.qml
 +++ b/modules/gui/qt/player/qml/TopBar.qml
 @@ -65,6 +65,18 @@ FocusScope{
@@ -15289,7 +15289,7 @@ index eea8a0e..a99032a 100644
              onClicked: togglePlaylistVisibility()
  
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/PlayButton.qml b/modules/gui/qt/player/qml/controlbarcontrols/PlayButton.qml
-index abc7acc..83a8176 100644
+index abc7accc..83a81760 100644
 --- a/modules/gui/qt/player/qml/controlbarcontrols/PlayButton.qml
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/PlayButton.qml
 @@ -152,19 +152,7 @@ T.Control {
@@ -15408,7 +15408,7 @@ index abc7acc..83a8176 100644
                      NumberAnimation {
                          // Press and hold action must be triggered
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/VolumeWidget.qml b/modules/gui/qt/player/qml/controlbarcontrols/VolumeWidget.qml
-index 5811fb2..3fc9acd 100644
+index 5811fb24..3fc9acd3 100644
 --- a/modules/gui/qt/player/qml/controlbarcontrols/VolumeWidget.qml
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/VolumeWidget.qml
 @@ -97,8 +97,48 @@ T.Pane {
@@ -15485,7 +15485,7 @@ index 5811fb2..3fc9acd 100644
                  // NOTE: This is a helper to select the default volume when clicking on the
                  //       tickmark. We apply a higher clamp value to achieve that behavior on
 diff --git a/modules/gui/qt/qt.cpp b/modules/gui/qt/qt.cpp
-index 18fb937..79dfc88 100644
+index 18fb9376..79dfc88d 100644
 --- a/modules/gui/qt/qt.cpp
 +++ b/modules/gui/qt/qt.cpp
 @@ -53,6 +53,8 @@ extern "C" char **environ;
@@ -15533,7 +15533,7 @@ index 18fb937..79dfc88 100644
      VLCDialogModel::getInstance( p_intf );
  
 diff --git a/modules/gui/qt/style/VLCStyle.qml b/modules/gui/qt/style/VLCStyle.qml
-index 929ed40..4a783fd 100644
+index 929ed404..4a783fd7 100644
 --- a/modules/gui/qt/style/VLCStyle.qml
 +++ b/modules/gui/qt/style/VLCStyle.qml
 @@ -120,7 +120,7 @@ QtObject {
@@ -15568,7 +15568,7 @@ index 929ed40..4a783fd 100644
      readonly property real scrollBarInteractingSize: MainCtx.dp(8, scale)
      readonly property real scrollBarNonInteractingSize: MainCtx.dp(2, scale)
 diff --git a/modules/gui/qt/style/systempalette.cpp b/modules/gui/qt/style/systempalette.cpp
-index 6aa94f7..ae9efd3 100644
+index 6aa94f7e..ae9efd3f 100644
 --- a/modules/gui/qt/style/systempalette.cpp
 +++ b/modules/gui/qt/style/systempalette.cpp
 @@ -632,7 +632,7 @@ void SystemPalette::makeLightPalette()
@@ -15767,7 +15767,7 @@ index 6aa94f7..ae9efd3 100644
  
      //TextField
 diff --git a/modules/gui/qt/style/systempalette.hpp b/modules/gui/qt/style/systempalette.hpp
-index dc46724..ad88d60 100644
+index dc467244..ad88d60a 100644
 --- a/modules/gui/qt/style/systempalette.hpp
 +++ b/modules/gui/qt/style/systempalette.hpp
 @@ -111,8 +111,22 @@ public:
@@ -15796,7 +15796,7 @@ index dc46724..ad88d60 100644
      COLOR_DEFINITION(orange400, "#f89a06"); //FIXME name have been chosen randomly by me
      COLOR_DEFINITION(orange200, "#e29a06"); //FIXME name have been chosen randomly by me
 diff --git a/modules/gui/qt/style/vlcicons.hpp b/modules/gui/qt/style/vlcicons.hpp
-index 868f422..401f1c5 100644
+index 868f4227..401f1c51 100644
 --- a/modules/gui/qt/style/vlcicons.hpp
 +++ b/modules/gui/qt/style/vlcicons.hpp
 @@ -110,6 +110,8 @@ class VLCIcons : public QObject {
@@ -15818,7 +15818,7 @@ index 868f422..401f1c5 100644
  };
  
 diff --git a/modules/gui/qt/widgets/qml/CSDWindowButton.qml b/modules/gui/qt/widgets/qml/CSDWindowButton.qml
-index 3a731cc..982f762 100644
+index 3a731cc1..982f7623 100644
 --- a/modules/gui/qt/widgets/qml/CSDWindowButton.qml
 +++ b/modules/gui/qt/widgets/qml/CSDWindowButton.qml
 @@ -67,18 +67,8 @@ T.Button {
@@ -15843,7 +15843,7 @@ index 3a731cc..982f762 100644
              font.pixelSize: VLCStyle.icon_CSD
              color: control.color
 diff --git a/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml b/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml
-index 813555b..4d84077 100644
+index 813555ba..4d840775 100644
 --- a/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml
 +++ b/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml
 @@ -33,7 +33,9 @@ Row {

@@ -11,7 +11,7 @@ Add Subtitles can now target the playing file's folder: each of its videos is pa
  3 files changed, 350 insertions(+), 23 deletions(-)
 
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
-index 2b72907..6dda08b 100644
+index 2b729076..6dda08bb 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 @@ -23,21 +23,85 @@ import VLC.MainInterface
@@ -373,7 +373,7 @@ index 2b72907..6dda08b 100644
      }
  
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index a74d722..0d3d06f 100644
+index a74d7221..0d3d06fa 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -35,6 +35,7 @@
@@ -483,7 +483,7 @@ index a74d722..0d3d06f 100644
  {
      makeLibraryPlaylist(name, urls, false);
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index c43ac3a..6934221 100644
+index c43ac3ad..6934221f 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -78,9 +78,17 @@ public:

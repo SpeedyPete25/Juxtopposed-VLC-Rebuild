@@ -9,7 +9,7 @@ The side panel header gets the design's forward arrow, which returns to the leve
  1 file changed, 94 insertions(+), 7 deletions(-)
 
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
-index 52bee54..0157c1a 100644
+index 52bee54d..0157c1ab 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -24,6 +24,7 @@ import VLC.Style

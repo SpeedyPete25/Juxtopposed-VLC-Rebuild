@@ -10,7 +10,7 @@ VLCVarChoiceModel labelled choices added after it was filled with their raw valu
  1 file changed, 24 insertions(+), 2 deletions(-)
 
 diff --git a/modules/gui/qt/util/varchoicemodel.cpp b/modules/gui/qt/util/varchoicemodel.cpp
-index 7f77cc0..cec1621 100644
+index 7f77cc08..cec16215 100644
 --- a/modules/gui/qt/util/varchoicemodel.cpp
 +++ b/modules/gui/qt/util/varchoicemodel.cpp
 @@ -161,11 +161,33 @@ void VLCVarChoiceModel::onListUpdated(const vlc_object_t* object, int action, QV

@@ -17,7 +17,7 @@ SettingsRow gets an adjustable control width for the narrow sidebar, and its sli
  create mode 100644 modules/gui/qt/player/qml/QuickSettingsPanel.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index fc3fca4..c5d5f8c 100644
+index fc3fca40..c5d5f8c7 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1182,6 +1182,7 @@ libqml_module_player_a_QML = \
@@ -29,7 +29,7 @@ index fc3fca4..c5d5f8c 100644
  	player/qml/PIPPlayer.qml \
  	player/qml/Player.qml \
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
-index be7d3a6..05a9566 100644
+index be7d3a6e..05a95667 100644
 --- a/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 +++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsRow.qml
 @@ -39,7 +39,8 @@ Item {
@@ -62,7 +62,7 @@ index be7d3a6..05a9566 100644
                      Rectangle {
                          width: slider.visualPosition * parent.width
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index 4b82fe1..52ff1f4 100644
+index 4b82fe13..52ff1f46 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -743,6 +743,7 @@ qml_modules += {
@@ -74,7 +74,7 @@ index 4b82fe1..52ff1f4 100644
         'player/qml/PIPPlayer.qml',
         'player/qml/Player.qml',
 diff --git a/modules/gui/qt/player/qml/Player.qml b/modules/gui/qt/player/qml/Player.qml
-index d0683d2..2afa064 100644
+index d0683d25..2afa0641 100644
 --- a/modules/gui/qt/player/qml/Player.qml
 +++ b/modules/gui/qt/player/qml/Player.qml
 @@ -56,6 +56,9 @@ FocusScope {
@@ -130,7 +130,7 @@ index d0683d2..2afa064 100644
  
 diff --git a/modules/gui/qt/player/qml/QuickSettingsPanel.qml b/modules/gui/qt/player/qml/QuickSettingsPanel.qml
 new file mode 100644
-index 0000000..5e23d5d
+index 00000000..5e23d5d2
 --- /dev/null
 +++ b/modules/gui/qt/player/qml/QuickSettingsPanel.qml
 @@ -0,0 +1,593 @@
@@ -728,7 +728,7 @@ index 0000000..5e23d5d
 +    }
 +}
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/ExtendedSettingsButton.qml b/modules/gui/qt/player/qml/controlbarcontrols/ExtendedSettingsButton.qml
-index 5c95377..fd684a8 100644
+index 5c953773..fd684a80 100644
 --- a/modules/gui/qt/player/qml/controlbarcontrols/ExtendedSettingsButton.qml
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/ExtendedSettingsButton.qml
 @@ -28,9 +28,20 @@ Widgets.IconToolButton {

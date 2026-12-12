@@ -12,7 +12,7 @@ The play queue under the side panel library is now hidden while the library is s
  2 files changed, 74 insertions(+), 1 deletion(-)
 
 diff --git a/modules/gui/qt/player/qml/Player.qml b/modules/gui/qt/player/qml/Player.qml
-index 7b3af52..370ce29 100644
+index 7b3af52c..370ce297 100644
 --- a/modules/gui/qt/player/qml/Player.qml
 +++ b/modules/gui/qt/player/qml/Player.qml
 @@ -1191,6 +1191,8 @@ FocusScope {
@@ -40,7 +40,7 @@ index 7b3af52..370ce29 100644
  
              Navigation.parentItem: rootPlayer
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
-index 0157c1a..688cd02 100644
+index 0157c1ab..688cd02a 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -25,6 +25,8 @@ import VLC.Widgets as Widgets

@@ -41,7 +41,7 @@ Rebuilds the player right-click menu as in the redesign: Play or Pause, Stop, Pr
  create mode 100644 modules/gui/qt/pixmaps/menu/juxt_video.svg
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 213e4a4..f477712 100644
+index 213e4a40..f4777123 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -910,6 +910,21 @@ libqt_plugin_la_RES = \
@@ -67,7 +67,7 @@ index 213e4a4..f477712 100644
  	pixmaps/menu/file.svg \
  	pixmaps/menu/folder.svg \
 diff --git a/modules/gui/qt/assets.qrc b/modules/gui/qt/assets.qrc
-index b501956..cd29741 100644
+index b501956c..cd29741b 100644
 --- a/modules/gui/qt/assets.qrc
 +++ b/modules/gui/qt/assets.qrc
 @@ -24,6 +24,21 @@
@@ -93,7 +93,7 @@ index b501956..cd29741 100644
          <file alias="file.svg">pixmaps/menu/file.svg</file>
          <file alias="folder.svg">pixmaps/menu/folder.svg</file>
 diff --git a/modules/gui/qt/menus/menus.cpp b/modules/gui/qt/menus/menus.cpp
-index e851675..f46da6f 100644
+index e851675d..f46da6f6 100644
 --- a/modules/gui/qt/menus/menus.cpp
 +++ b/modules/gui/qt/menus/menus.cpp
 @@ -34,6 +34,7 @@
@@ -429,7 +429,7 @@ index e851675..f46da6f 100644
          menu->popup( QCursor::pos() );
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_audio.svg b/modules/gui/qt/pixmaps/menu/juxt_audio.svg
 new file mode 100644
-index 0000000..75fcd83
+index 00000000..75fcd83c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_audio.svg
 @@ -0,0 +1,9 @@
@@ -444,7 +444,7 @@ index 0000000..75fcd83
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_hide_ui.svg b/modules/gui/qt/pixmaps/menu/juxt_hide_ui.svg
 new file mode 100644
-index 0000000..52110b2
+index 00000000..52110b2e
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_hide_ui.svg
 @@ -0,0 +1,6 @@
@@ -456,7 +456,7 @@ index 0000000..52110b2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_next.svg b/modules/gui/qt/pixmaps/menu/juxt_next.svg
 new file mode 100644
-index 0000000..ad7c9cf
+index 00000000..ad7c9cfa
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_next.svg
 @@ -0,0 +1,6 @@
@@ -468,7 +468,7 @@ index 0000000..ad7c9cf
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_open.svg b/modules/gui/qt/pixmaps/menu/juxt_open.svg
 new file mode 100644
-index 0000000..9271fa4
+index 00000000..9271fa46
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_open.svg
 @@ -0,0 +1,6 @@
@@ -480,7 +480,7 @@ index 0000000..9271fa4
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_pause.svg b/modules/gui/qt/pixmaps/menu/juxt_pause.svg
 new file mode 100644
-index 0000000..1a6f978
+index 00000000..1a6f9783
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_pause.svg
 @@ -0,0 +1,3 @@
@@ -489,7 +489,7 @@ index 0000000..1a6f978
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_play.svg b/modules/gui/qt/pixmaps/menu/juxt_play.svg
 new file mode 100644
-index 0000000..fd21d0c
+index 00000000..fd21d0c1
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_play.svg
 @@ -0,0 +1,5 @@
@@ -500,7 +500,7 @@ index 0000000..fd21d0c
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_playback.svg b/modules/gui/qt/pixmaps/menu/juxt_playback.svg
 new file mode 100644
-index 0000000..4ce0048
+index 00000000..4ce0048a
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_playback.svg
 @@ -0,0 +1,6 @@
@@ -512,7 +512,7 @@ index 0000000..4ce0048
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_playlist.svg b/modules/gui/qt/pixmaps/menu/juxt_playlist.svg
 new file mode 100644
-index 0000000..788cd51
+index 00000000..788cd511
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_playlist.svg
 @@ -0,0 +1,8 @@
@@ -526,7 +526,7 @@ index 0000000..788cd51
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_previous.svg b/modules/gui/qt/pixmaps/menu/juxt_previous.svg
 new file mode 100644
-index 0000000..458c69e
+index 00000000..458c69ed
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_previous.svg
 @@ -0,0 +1,6 @@
@@ -538,7 +538,7 @@ index 0000000..458c69e
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_quit.svg b/modules/gui/qt/pixmaps/menu/juxt_quit.svg
 new file mode 100644
-index 0000000..e143df6
+index 00000000..e143df61
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_quit.svg
 @@ -0,0 +1,6 @@
@@ -550,7 +550,7 @@ index 0000000..e143df6
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_record.svg b/modules/gui/qt/pixmaps/menu/juxt_record.svg
 new file mode 100644
-index 0000000..1c0bec2
+index 00000000..1c0bec28
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_record.svg
 @@ -0,0 +1,6 @@
@@ -562,7 +562,7 @@ index 0000000..1c0bec2
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_settings.svg b/modules/gui/qt/pixmaps/menu/juxt_settings.svg
 new file mode 100644
-index 0000000..4871156
+index 00000000..48711560
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_settings.svg
 @@ -0,0 +1,6 @@
@@ -574,7 +574,7 @@ index 0000000..4871156
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_stop.svg b/modules/gui/qt/pixmaps/menu/juxt_stop.svg
 new file mode 100644
-index 0000000..eb4853b
+index 00000000..eb4853b1
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_stop.svg
 @@ -0,0 +1,5 @@
@@ -585,7 +585,7 @@ index 0000000..eb4853b
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_subtitle.svg b/modules/gui/qt/pixmaps/menu/juxt_subtitle.svg
 new file mode 100644
-index 0000000..d58b59f
+index 00000000..d58b59f9
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_subtitle.svg
 @@ -0,0 +1,7 @@
@@ -598,7 +598,7 @@ index 0000000..d58b59f
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/menu/juxt_video.svg b/modules/gui/qt/pixmaps/menu/juxt_video.svg
 new file mode 100644
-index 0000000..2be5c07
+index 00000000..2be5c07d
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/menu/juxt_video.svg
 @@ -0,0 +1,6 @@

@@ -14,7 +14,7 @@ Creating an empty playlist no longer trips the assertion in MLPlaylistListModel:
  4 files changed, 183 insertions(+), 11 deletions(-)
 
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 7e2f766..9d370ee 100644
+index 7e2f766f..9d370ee1 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -36,6 +36,7 @@
@@ -50,7 +50,7 @@ index 7e2f766..9d370ee 100644
  {
      const QByteArray utf8 = name.toUtf8();
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 3b7be9c..3007df6 100644
+index 3b7be9c7..3007df61 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -53,6 +53,10 @@ public:
@@ -65,7 +65,7 @@ index 3b7be9c..3007df6 100644
      Q_INVOKABLE QVariantList hotkeys() const;
  
 diff --git a/modules/gui/qt/medialibrary/mlplaylistlistmodel.cpp b/modules/gui/qt/medialibrary/mlplaylistlistmodel.cpp
-index 7509a14..29aa9fb 100644
+index 7509a145..29aa9fbc 100644
 --- a/modules/gui/qt/medialibrary/mlplaylistlistmodel.cpp
 +++ b/modules/gui/qt/medialibrary/mlplaylistlistmodel.cpp
 @@ -108,7 +108,8 @@ void appendMediaIntoPlaylist(vlc_medialibrary_t* ml, int64_t playlistId, const s
@@ -79,7 +79,7 @@ index 7509a14..29aa9fb 100644
              append(ctx.createdPlaylistId, initialItems);
          }
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
-index f5196d7..52bee54 100644
+index f5196d76..52bee54d 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -27,7 +27,7 @@ import VLC.Network as Net

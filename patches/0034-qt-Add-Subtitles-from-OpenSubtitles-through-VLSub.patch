@@ -1,0 +1,58 @@
+From f7c21fffcc49ec80c086659e67936f6cdce29b64 Mon Sep 17 00:00:00 2001
+From: Mitch Johnston <mitch.johnston25@gmail.com>
+Date: Sat, 12 Dec 2026 23:43:44 +1030
+Subject: [PATCH] qt: Add Subtitles from OpenSubtitles through VLSub
+
+The source in the Add Subtitles dialog is now a menu with From Computer and From OpenSubtitles. Choosing OpenSubtitles closes the dialog and opens VLC's VLSub extension, which searches and downloads from OpenSubtitles, since doing it in the dialog would need an OpenSubtitles API key and account.
+---
+ .../dialogs/qml/AddSubtitlesDialog.qml        | 27 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
+
+diff --git a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
+index cec3ad37..9e0daf10 100644
+--- a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
++++ b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
+@@ -32,7 +32,8 @@ import VLC.Dialogs
+ // each video of the playing file's folder paired with a subtitle of the
+ // folder bar's folder (matched by episode, changeable), remembered so it
+ // comes back whenever that video plays. To this playlist: the same for each
+-// item of the play queue. The design's OpenSubtitles search is not here yet.
++// item of the play queue. From OpenSubtitles hands over to VLC's VLSub
++// extension: searching OpenSubtitles needs an API key and an account.
+ FocusScope {
+     id: root
+ 
+@@ -244,8 +245,28 @@ FocusScope {
+                     }
+                 }
+ 
+-                // the only source so far
+-                Chip { text: qsTr("From Computer") }
++                // the source: OpenSubtitles goes through VLSub
++                Chip {
++                    text: qsTr("From Computer")
++                    menu: true
++                    Accessible.name: qsTr("Add from")
++
++                    onClicked: sourceMenu.popup(mapToGlobal(0, height),
++                                                [qsTr("From Computer"), qsTr("From OpenSubtitles")])
++
++                    StringListMenu {
++                        id: sourceMenu
++
++                        ctx: MainCtx
++
++                        onSelected: (index) => {
++                            if (index !== 1)
++                                return
++                            root.closed()
++                            Player.openVLsub()
++                        }
++                    }
++                }
+ 
+                 T.AbstractButton {
+                     id: folderButton
+-- 
+2.45.0.windows.1
+

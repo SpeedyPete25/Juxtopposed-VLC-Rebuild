@@ -14,7 +14,7 @@ Adds a Home view to the player side panel library with short Continue Watching, 
  create mode 100644 modules/gui/qt/player/qml/SidePanelLibraryRow.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 0ac2ffe..4a3a817 100644
+index 0ac2ffe1..4a3a8176 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1214,6 +1214,7 @@ libqml_module_player_a_QML = \
@@ -26,7 +26,7 @@ index 0ac2ffe..4a3a817 100644
  	player/qml/Player.qml \
  	player/qml/PlayerControlLayout.qml \
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index 457fcd7..e59aa84 100644
+index 457fcd7a..e59aa846 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -747,6 +747,7 @@ qml_modules += {
@@ -38,7 +38,7 @@ index 457fcd7..e59aa84 100644
         'player/qml/Player.qml',
         'player/qml/PlayerControlLayout.qml',
 diff --git a/modules/gui/qt/player/qml/SidePanelLibrary.qml b/modules/gui/qt/player/qml/SidePanelLibrary.qml
-index 979f186..1d83651 100644
+index 979f1869..1d836513 100644
 --- a/modules/gui/qt/player/qml/SidePanelLibrary.qml
 +++ b/modules/gui/qt/player/qml/SidePanelLibrary.qml
 @@ -24,19 +24,26 @@ import VLC.Style
@@ -493,7 +493,7 @@ index 979f186..1d83651 100644
  }
 diff --git a/modules/gui/qt/player/qml/SidePanelLibraryRow.qml b/modules/gui/qt/player/qml/SidePanelLibraryRow.qml
 new file mode 100644
-index 0000000..cef68f0
+index 00000000..cef68f02
 --- /dev/null
 +++ b/modules/gui/qt/player/qml/SidePanelLibraryRow.qml
 @@ -0,0 +1,107 @@
@@ -605,7 +605,7 @@ index 0000000..cef68f0
 +    }
 +}
 diff --git a/modules/gui/qt/player/qml/SidePanelRail.qml b/modules/gui/qt/player/qml/SidePanelRail.qml
-index 312414e..9460da2 100644
+index 312414ec..9460da2f 100644
 --- a/modules/gui/qt/player/qml/SidePanelRail.qml
 +++ b/modules/gui/qt/player/qml/SidePanelRail.qml
 @@ -23,15 +23,15 @@ import VLC.Widgets as Widgets

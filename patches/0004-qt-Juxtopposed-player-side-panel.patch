@@ -26,7 +26,7 @@ Moves the player's play queue to a side panel on the left, following the Figma "
  create mode 100644 modules/gui/qt/player/qml/SidePanelRail.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 80e687f..5034ddd 100644
+index 80e687fb..5034ddd0 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1176,6 +1176,7 @@ libqml_module_player_a_QML = \
@@ -38,7 +38,7 @@ index 80e687f..5034ddd 100644
  	player/qml/Player.qml \
  	player/qml/PlayerControlLayout.qml \
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index cc311d1..89a2952 100644
+index cc311d14..89a29527 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -737,6 +737,7 @@ qml_modules += {
@@ -50,7 +50,7 @@ index cc311d1..89a2952 100644
         'player/qml/Player.qml',
         'player/qml/PlayerControlLayout.qml',
 diff --git a/modules/gui/qt/pixmaps/VLCIcons.json b/modules/gui/qt/pixmaps/VLCIcons.json
-index 0d4ca41..b3c21e5 100644
+index 0d4ca41f..b3c21e56 100644
 --- a/modules/gui/qt/pixmaps/VLCIcons.json
 +++ b/modules/gui/qt/pixmaps/VLCIcons.json
 @@ -103,6 +103,7 @@
@@ -90,7 +90,7 @@ Y*}~g`Gi2?r_ua~Eg6ID)ihJI^0WIHj;s5{u
 
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/popout.svg b/modules/gui/qt/pixmaps/icons/juxt/popout.svg
 new file mode 100644
-index 0000000..cdf12e5
+index 00000000..cdf12e5c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/popout.svg
 @@ -0,0 +1,24 @@
@@ -119,7 +119,7 @@ index 0000000..cdf12e5
 +  </g>
 +</svg>
 diff --git a/modules/gui/qt/player/qml/Player.qml b/modules/gui/qt/player/qml/Player.qml
-index c268fc3..d0683d2 100644
+index c268fc3b..d0683d25 100644
 --- a/modules/gui/qt/player/qml/Player.qml
 +++ b/modules/gui/qt/player/qml/Player.qml
 @@ -181,7 +181,9 @@ FocusScope {
@@ -212,7 +212,7 @@ index c268fc3..d0683d2 100644
                  maximumWidth: playlistView.maximumWidth
 diff --git a/modules/gui/qt/player/qml/SidePanelRail.qml b/modules/gui/qt/player/qml/SidePanelRail.qml
 new file mode 100644
-index 0000000..685098f
+index 00000000..685098fc
 --- /dev/null
 +++ b/modules/gui/qt/player/qml/SidePanelRail.qml
 @@ -0,0 +1,98 @@
@@ -315,7 +315,7 @@ index 0000000..685098f
 +    }
 +}
 diff --git a/modules/gui/qt/playlist/qml/PlaylistDelegate.qml b/modules/gui/qt/playlist/qml/PlaylistDelegate.qml
-index 74b11b8..1cbcdad 100644
+index 74b11b84..1cbcdad5 100644
 --- a/modules/gui/qt/playlist/qml/PlaylistDelegate.qml
 +++ b/modules/gui/qt/playlist/qml/PlaylistDelegate.qml
 @@ -74,11 +74,15 @@ T.Control {
@@ -394,7 +394,7 @@ index 74b11b8..1cbcdad 100644
              horizontalAlignment: Text.AlignHCenter
              verticalAlignment: Text.AlignVCenter
 diff --git a/modules/gui/qt/playlist/qml/PlaylistPane.qml b/modules/gui/qt/playlist/qml/PlaylistPane.qml
-index 9515b78..25db5a8 100644
+index 9515b782..25db5a89 100644
 --- a/modules/gui/qt/playlist/qml/PlaylistPane.qml
 +++ b/modules/gui/qt/playlist/qml/PlaylistPane.qml
 @@ -38,6 +38,10 @@ T.Pane {
@@ -556,7 +556,7 @@ index 9515b78..25db5a8 100644
                  rightPadding: Math.max(listView.T.ScrollBar.vertical.width, VLCStyle.margin_normal)
  
 diff --git a/modules/gui/qt/style/VLCStyle.qml b/modules/gui/qt/style/VLCStyle.qml
-index 2111485..d3e5e4a 100644
+index 21114855..d3e5e4a7 100644
 --- a/modules/gui/qt/style/VLCStyle.qml
 +++ b/modules/gui/qt/style/VLCStyle.qml
 @@ -346,6 +346,9 @@ QtObject {
@@ -570,7 +570,7 @@ index 2111485..d3e5e4a 100644
      // Scroll bar (size means width or height, depending on the orientation):
      readonly property real scrollBarInteractingSize: MainCtx.dp(8, scale)
 diff --git a/modules/gui/qt/style/vlcicons.hpp b/modules/gui/qt/style/vlcicons.hpp
-index 34b45a2..d254ebd 100644
+index 34b45a25..d254ebd7 100644
 --- a/modules/gui/qt/style/vlcicons.hpp
 +++ b/modules/gui/qt/style/vlcicons.hpp
 @@ -113,6 +113,7 @@ class VLCIcons : public QObject {

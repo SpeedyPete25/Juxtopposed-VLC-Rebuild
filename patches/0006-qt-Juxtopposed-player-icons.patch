@@ -41,7 +41,7 @@ Replaces the remaining stock player icons (stop, skip forward, repeat, shuffle, 
  create mode 100644 modules/gui/qt/pixmaps/icons/juxt/volume_zero.svg
 
 diff --git a/modules/gui/qt/pixmaps/VLCIcons.json b/modules/gui/qt/pixmaps/VLCIcons.json
-index b3c21e5..1618f05 100644
+index b3c21e56..1618f05c 100644
 --- a/modules/gui/qt/pixmaps/VLCIcons.json
 +++ b/modules/gui/qt/pixmaps/VLCIcons.json
 @@ -14,7 +14,7 @@
@@ -222,7 +222,7 @@ SgpD)g3_}MzGkfew-+usm`f5P{
 
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/bookmark.svg b/modules/gui/qt/pixmaps/icons/juxt/bookmark.svg
 new file mode 100644
-index 0000000..0a54841
+index 00000000..0a54841c
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/bookmark.svg
 @@ -0,0 +1,38 @@
@@ -266,7 +266,7 @@ index 0000000..0a54841
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/chevron_down.svg b/modules/gui/qt/pixmaps/icons/juxt/chevron_down.svg
 new file mode 100644
-index 0000000..63e0f25
+index 00000000..63e0f253
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/chevron_down.svg
 @@ -0,0 +1,30 @@
@@ -302,7 +302,7 @@ index 0000000..63e0f25
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/chevron_up.svg b/modules/gui/qt/pixmaps/icons/juxt/chevron_up.svg
 new file mode 100644
-index 0000000..5c258c3
+index 00000000..5c258c35
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/chevron_up.svg
 @@ -0,0 +1,30 @@
@@ -338,7 +338,7 @@ index 0000000..5c258c3
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/expand.svg b/modules/gui/qt/pixmaps/icons/juxt/expand.svg
 new file mode 100644
-index 0000000..63e0f25
+index 00000000..63e0f253
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/expand.svg
 @@ -0,0 +1,30 @@
@@ -374,7 +374,7 @@ index 0000000..63e0f25
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_down_24.svg b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_down_24.svg
 new file mode 100644
-index 0000000..63e0f25
+index 00000000..63e0f253
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_down_24.svg
 @@ -0,0 +1,30 @@
@@ -410,7 +410,7 @@ index 0000000..63e0f25
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_up_24.svg b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_up_24.svg
 new file mode 100644
-index 0000000..5c258c3
+index 00000000..5c258c35
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/ic_fluent_chevron_up_24.svg
 @@ -0,0 +1,30 @@
@@ -446,7 +446,7 @@ index 0000000..5c258c3
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/info.svg b/modules/gui/qt/pixmaps/icons/juxt/info.svg
 new file mode 100644
-index 0000000..586fe1b
+index 00000000..586fe1b8
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/info.svg
 @@ -0,0 +1,38 @@
@@ -490,7 +490,7 @@ index 0000000..586fe1b
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/record.svg b/modules/gui/qt/pixmaps/icons/juxt/record.svg
 new file mode 100644
-index 0000000..4b6bbf8
+index 00000000..4b6bbf8f
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/record.svg
 @@ -0,0 +1,41 @@
@@ -537,7 +537,7 @@ index 0000000..4b6bbf8
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/repeat_all.svg b/modules/gui/qt/pixmaps/icons/juxt/repeat_all.svg
 new file mode 100644
-index 0000000..f3b37b6
+index 00000000..f3b37b67
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/repeat_all.svg
 @@ -0,0 +1,34 @@
@@ -577,7 +577,7 @@ index 0000000..f3b37b6
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/shuffle.svg b/modules/gui/qt/pixmaps/icons/juxt/shuffle.svg
 new file mode 100644
-index 0000000..5b25ebf
+index 00000000..5b25ebf0
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/shuffle.svg
 @@ -0,0 +1,34 @@
@@ -617,7 +617,7 @@ index 0000000..5b25ebf
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/skip_for.svg b/modules/gui/qt/pixmaps/icons/juxt/skip_for.svg
 new file mode 100644
-index 0000000..e8e063a
+index 00000000..e8e063a8
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/skip_for.svg
 @@ -0,0 +1,34 @@
@@ -657,7 +657,7 @@ index 0000000..e8e063a
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/snapshot.svg b/modules/gui/qt/pixmaps/icons/juxt/snapshot.svg
 new file mode 100644
-index 0000000..13efe3c
+index 00000000..13efe3c7
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/snapshot.svg
 @@ -0,0 +1,34 @@
@@ -697,7 +697,7 @@ index 0000000..13efe3c
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/stop.svg b/modules/gui/qt/pixmaps/icons/juxt/stop.svg
 new file mode 100644
-index 0000000..5e76a6d
+index 00000000..5e76a6db
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/stop.svg
 @@ -0,0 +1,37 @@
@@ -740,7 +740,7 @@ index 0000000..5e76a6d
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/volume_muted.svg b/modules/gui/qt/pixmaps/icons/juxt/volume_muted.svg
 new file mode 100644
-index 0000000..efe839e
+index 00000000..efe839eb
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/volume_muted.svg
 @@ -0,0 +1,34 @@
@@ -780,7 +780,7 @@ index 0000000..efe839e
 +</svg>
 diff --git a/modules/gui/qt/pixmaps/icons/juxt/volume_zero.svg b/modules/gui/qt/pixmaps/icons/juxt/volume_zero.svg
 new file mode 100644
-index 0000000..efe839e
+index 00000000..efe839eb
 --- /dev/null
 +++ b/modules/gui/qt/pixmaps/icons/juxt/volume_zero.svg
 @@ -0,0 +1,34 @@
@@ -819,7 +819,7 @@ index 0000000..efe839e
 +  </g>
 +</svg>
 diff --git a/modules/gui/qt/player/qml/TracksListPage.qml b/modules/gui/qt/player/qml/TracksListPage.qml
-index 8e245c7..0894f3b 100644
+index 8e245c72..0894f3b3 100644
 --- a/modules/gui/qt/player/qml/TracksListPage.qml
 +++ b/modules/gui/qt/player/qml/TracksListPage.qml
 @@ -156,6 +156,9 @@ RowLayout {

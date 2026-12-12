@@ -26,7 +26,7 @@ capture-window.ps1 now keeps the VLC window topmost while capturing, since Windo
  create mode 100644 modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 22f2a01..8dce1cc 100644
+index 22f2a01e..8dce1cc9 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1209,6 +1209,7 @@ libqml_module_playercontrols_a_QML = \
@@ -38,7 +38,7 @@ index 22f2a01..8dce1cc 100644
  	player/qml/controlbarcontrols/BookmarkButton.qml \
  	player/qml/controlbarcontrols/ChapterNextButton.qml \
 diff --git a/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp b/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp
-index 77f365b..99fcc10 100644
+index 77f365be..99fcc10c 100644
 --- a/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp
 +++ b/modules/gui/qt/dialogs/toolbar/controlbar_profile_model.cpp
 @@ -111,6 +111,7 @@ decltype (ControlbarProfileModel::m_defaults)
@@ -60,7 +60,7 @@ index 77f365b..99fcc10 100644
                                  }
                              }
 diff --git a/modules/gui/qt/maininterface/mainctx_win32.cpp b/modules/gui/qt/maininterface/mainctx_win32.cpp
-index ee33346..e1442ac 100644
+index ee33346b..e1442ac4 100644
 --- a/modules/gui/qt/maininterface/mainctx_win32.cpp
 +++ b/modules/gui/qt/maininterface/mainctx_win32.cpp
 @@ -490,6 +490,9 @@ private:
@@ -74,7 +74,7 @@ index ee33346..e1442ac 100644
              rect.setY(rect.y() + 2); // leave a small gap for top resize which is always within the caption area
              if (rect.contains(point))
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index f073abf..38c0ef3 100644
+index f073abfd..38c0ef39 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -769,6 +769,7 @@ qml_modules += {
@@ -86,7 +86,7 @@ index f073abf..38c0ef3 100644
         'player/qml/controlbarcontrols/BookmarkButton.qml',
         'player/qml/controlbarcontrols/ChapterNextButton.qml',
 diff --git a/modules/gui/qt/player/control_list_model.hpp b/modules/gui/qt/player/control_list_model.hpp
-index 6f6afda..a9d7dff 100644
+index 6f6afda7..a9d7dff7 100644
 --- a/modules/gui/qt/player/control_list_model.hpp
 +++ b/modules/gui/qt/player/control_list_model.hpp
 @@ -82,7 +82,7 @@ public:
@@ -108,7 +108,7 @@ index 6f6afda..a9d7dff 100644
  
      // Basic functionality:
 diff --git a/modules/gui/qt/player/qml/Player.qml b/modules/gui/qt/player/qml/Player.qml
-index d86d906..c268fc3 100644
+index d86d9067..c268fc3b 100644
 --- a/modules/gui/qt/player/qml/Player.qml
 +++ b/modules/gui/qt/player/qml/Player.qml
 @@ -410,7 +410,7 @@ FocusScope {
@@ -262,7 +262,7 @@ index d86d906..c268fc3 100644
  
                          // "Sync to Playback" checkbox pinned to bottom of right panel
 diff --git a/modules/gui/qt/player/qml/PlayerControlbarControls.qml b/modules/gui/qt/player/qml/PlayerControlbarControls.qml
-index 19a0798..50a105a 100644
+index 19a07986..50a105ae 100644
 --- a/modules/gui/qt/player/qml/PlayerControlbarControls.qml
 +++ b/modules/gui/qt/player/qml/PlayerControlbarControls.qml
 @@ -39,7 +39,7 @@ QtObject {
@@ -283,7 +283,7 @@ index 19a0798..50a105a 100644
          { id: ControlListModel.BOOKMARK_BUTTON, file: "BookmarkButton.qml", label: VLCIcons.bookmark, text: qsTr("Bookmark Button") },
          { id: ControlListModel.CHAPTER_PREVIOUS_BUTTON, file: "ChapterPreviousButton.qml", label: VLCIcons.dvd_prev, text: qsTr("Previous chapter") },
 diff --git a/modules/gui/qt/player/qml/TracksListPage.qml b/modules/gui/qt/player/qml/TracksListPage.qml
-index 27b2c5c..b3f4d2e 100644
+index 27b2c5c7..b3f4d2e2 100644
 --- a/modules/gui/qt/player/qml/TracksListPage.qml
 +++ b/modules/gui/qt/player/qml/TracksListPage.qml
 @@ -41,15 +41,22 @@ RowLayout {
@@ -340,7 +340,7 @@ index 27b2c5c..b3f4d2e 100644
  
          onActiveFocusChanged: if (activeFocus) tracksList.forceActiveFocus(focusReason)
 diff --git a/modules/gui/qt/player/qml/TracksMenu.qml b/modules/gui/qt/player/qml/TracksMenu.qml
-index a378d15..d230a83 100644
+index a378d15b..d230a837 100644
 --- a/modules/gui/qt/player/qml/TracksMenu.qml
 +++ b/modules/gui/qt/player/qml/TracksMenu.qml
 @@ -31,6 +31,10 @@ T.Popup {
@@ -364,7 +364,7 @@ index a378d15..d230a83 100644
          pushEnter: Transition {
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml b/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml
 new file mode 100644
-index 0000000..3a96fe9
+index 00000000..3a96fe9e
 --- /dev/null
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/AudioTrackButton.qml
 @@ -0,0 +1,96 @@
@@ -465,7 +465,7 @@ index 0000000..3a96fe9
 +    }
 +}
 diff --git a/modules/gui/qt/player/qml/controlbarcontrols/PlaylistButton.qml b/modules/gui/qt/player/qml/controlbarcontrols/PlaylistButton.qml
-index 499cde3..2526c91 100644
+index 499cde31..2526c910 100644
 --- a/modules/gui/qt/player/qml/controlbarcontrols/PlaylistButton.qml
 +++ b/modules/gui/qt/player/qml/controlbarcontrols/PlaylistButton.qml
 @@ -27,7 +27,7 @@ import VLC.Util
@@ -478,7 +478,7 @@ index 499cde3..2526c91 100644
          MainCtx.playqueuePanel.visible = !MainCtx.playqueuePanel.visible
          if (MainCtx.playqueuePanel.visible && MainCtx.playqueuePanel.docked) {
 diff --git a/modules/gui/qt/util/csdbuttonmodel.cpp b/modules/gui/qt/util/csdbuttonmodel.cpp
-index c82602b..40dc378 100644
+index c82602b3..40dc3789 100644
 --- a/modules/gui/qt/util/csdbuttonmodel.cpp
 +++ b/modules/gui/qt/util/csdbuttonmodel.cpp
 @@ -119,6 +119,8 @@ CSDButtonModel::CSDButtonModel(MainCtx *mainCtx, QObject *parent)
@@ -503,7 +503,7 @@ index c82602b..40dc378 100644
  {
      m_mainCtx->intfMainWindow()->close();
 diff --git a/modules/gui/qt/util/csdbuttonmodel.hpp b/modules/gui/qt/util/csdbuttonmodel.hpp
-index 2126495..11d0406 100644
+index 2126495e..11d0406c 100644
 --- a/modules/gui/qt/util/csdbuttonmodel.hpp
 +++ b/modules/gui/qt/util/csdbuttonmodel.hpp
 @@ -42,6 +42,7 @@ public:
@@ -523,7 +523,7 @@ index 2126495..11d0406 100644
  
  private:
 diff --git a/modules/gui/qt/widgets/qml/CSDThemeButtonSet.qml b/modules/gui/qt/widgets/qml/CSDThemeButtonSet.qml
-index a56c2c4..f2abc15 100644
+index a56c2c4c..f2abc15a 100644
 --- a/modules/gui/qt/widgets/qml/CSDThemeButtonSet.qml
 +++ b/modules/gui/qt/widgets/qml/CSDThemeButtonSet.qml
 @@ -66,8 +66,12 @@ Rectangle {
@@ -540,7 +540,7 @@ index a56c2c4..f2abc15 100644
                          return CSDThemeImage.MINIMIZE
  
 diff --git a/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml b/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml
-index 4d84077..7df5add 100644
+index 4d840775..7df5add9 100644
 --- a/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml
 +++ b/modules/gui/qt/widgets/qml/CSDWindowButtonSet.qml
 @@ -98,6 +98,13 @@ Row {

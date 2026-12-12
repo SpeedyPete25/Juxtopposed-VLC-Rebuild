@@ -10,7 +10,7 @@ The side bar becomes a rounded #191919 card inset by 8px, and the area under the
  2 files changed, 25 insertions(+), 10 deletions(-)
 
 diff --git a/modules/gui/qt/maininterface/qml/MainDisplay.qml b/modules/gui/qt/maininterface/qml/MainDisplay.qml
-index 1973fed..1b0c5e8 100644
+index 1973fedc..1b0c5e8c 100644
 --- a/modules/gui/qt/maininterface/qml/MainDisplay.qml
 +++ b/modules/gui/qt/maininterface/qml/MainDisplay.qml
 @@ -297,12 +297,12 @@ FocusScope {
@@ -88,7 +88,7 @@ index 1973fed..1b0c5e8 100644
                  minimumWidth: sidebar.minimumWidth
                  maximumWidth: sidebar.maximumWidth
 diff --git a/modules/gui/qt/style/VLCStyle.qml b/modules/gui/qt/style/VLCStyle.qml
-index 98c6d64..82be1ca 100644
+index 98c6d64a..82be1ca5 100644
 --- a/modules/gui/qt/style/VLCStyle.qml
 +++ b/modules/gui/qt/style/VLCStyle.qml
 @@ -356,6 +356,8 @@ QtObject {

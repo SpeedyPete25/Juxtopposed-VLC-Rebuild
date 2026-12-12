@@ -17,7 +17,7 @@ Add Subtitle File now opens the design's Add Subtitles dialog instead of a plain
  create mode 100644 modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 
 diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
-index 6d2fb83..774f3aa 100644
+index 6d2fb836..774f3aac 100644
 --- a/modules/gui/qt/Makefile.am
 +++ b/modules/gui/qt/Makefile.am
 @@ -1076,6 +1076,7 @@ libqml_module_dialogs_a_QML = \
@@ -30,7 +30,7 @@ index 6d2fb83..774f3aa 100644
  	dialogs/dialogs/qml/NewPlaylistDialog.qml \
 diff --git a/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 new file mode 100644
-index 0000000..2b72907
+index 00000000..2b729076
 --- /dev/null
 +++ b/modules/gui/qt/dialogs/dialogs/qml/AddSubtitlesDialog.qml
 @@ -0,0 +1,374 @@
@@ -409,7 +409,7 @@ index 0000000..2b72907
 +    }
 +}
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.cpp b/modules/gui/qt/dialogs/dialogs_provider.cpp
-index 718c2cd..f2fc9fc 100644
+index 718c2cd5..f2fc9fce 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.cpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.cpp
 @@ -1033,6 +1033,11 @@ void  DialogsProvider::loadMediaFile( const es_format_category_e category, const
@@ -425,7 +425,7 @@ index 718c2cd..f2fc9fc 100644
  }
  
 diff --git a/modules/gui/qt/dialogs/dialogs_provider.hpp b/modules/gui/qt/dialogs/dialogs_provider.hpp
-index b133683..a27c222 100644
+index b1336835..a27c2222 100644
 --- a/modules/gui/qt/dialogs/dialogs_provider.hpp
 +++ b/modules/gui/qt/dialogs/dialogs_provider.hpp
 @@ -320,6 +320,8 @@ signals:
@@ -438,7 +438,7 @@ index b133683..a27c222 100644
      void updateDialogVisibleChanged();
  #endif
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
-index 129ec35..a74d722 100644
+index 129ec35f..a74d7221 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.cpp
 @@ -40,6 +40,7 @@
@@ -494,7 +494,7 @@ index 129ec35..a74d722 100644
  {
      makeLibraryPlaylist(name, urls, false);
 diff --git a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
-index 1ce9a47..c43ac3a 100644
+index 1ce9a474..c43ac3ad 100644
 --- a/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 +++ b/modules/gui/qt/dialogs/preferences/vlc_settings.hpp
 @@ -71,6 +71,13 @@ public:
@@ -512,7 +512,7 @@ index 1ce9a47..c43ac3a 100644
  
  private:
 diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
-index 524ea3e..e2078c1 100644
+index 524ea3e2..e2078c1e 100644
 --- a/modules/gui/qt/maininterface/qml/MainInterface.qml
 +++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
 @@ -422,6 +422,35 @@ Item {
@@ -552,7 +552,7 @@ index 524ea3e..e2078c1 100644
          Loader {
              id: onboardingLoader
 diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
-index 21af5a3..1f83873 100644
+index 21af5a33..1f83873b 100644
 --- a/modules/gui/qt/meson.build
 +++ b/modules/gui/qt/meson.build
 @@ -617,6 +617,7 @@ qml_modules += {
