@@ -1,0 +1,622 @@
+From 9bf752270add8934a51c5059d2b62678ff90a30b Mon Sep 17 00:00:00 2001
+From: Mitch Johnston <mitch.johnston25@gmail.com>
+Date: Wed, 16 Dec 2026 20:09:17 +1030
+Subject: [PATCH] qt: native menus follow the theme, keys and clicks stay in
+ overlays
+
+The context and main menus now have a light style with the colors of the design's light player, chosen each time a menu opens, so a theme change applies without a restart. The two-tone menu icons pick darker colors in the light theme when they are drawn, and the System theme uses the same light or dark result as the window.
+
+Windows shown over the player (settings, keyboard shortcuts, the other dialogs and onboarding) now keep their keys. After a mouse click VLC took them as playback hotkeys, so Escape did not close the settings window. The settings and keyboard shortcuts windows also stop right clicks and the wheel from reaching the video behind them.
+---
+ modules/gui/qt/Makefile.am                    |   3 +
+ modules/gui/qt/assets.qrc                     |   1 +
+ .../qt/dialogs/dialogs/qml/HotkeysWindow.qml  |  15 ++-
+ .../qt/dialogs/dialogs/qml/SettingsWindow.qml |  11 +-
+ .../interface_window_handler.cpp              |   9 ++
+ .../qt/maininterface/qml/MainInterface.qml    |  10 ++
+ modules/gui/qt/menus/menus.cpp                |   3 +-
+ modules/gui/qt/menus/qml_menu_wrapper.cpp     |   5 +-
+ modules/gui/qt/meson.build                    |   2 +
+ .../pixmaps/menu/juxt_chevron_right_light.svg |   3 +
+ modules/gui/qt/qt.cpp                         |  96 ++++++++++------
+ modules/gui/qt/style/systempalette.cpp        |   3 +
+ modules/gui/qt/util/juxtmenutheme.cpp         | 103 ++++++++++++++++++
+ modules/gui/qt/util/juxtmenutheme.hpp         |  42 +++++++
+ 14 files changed, 268 insertions(+), 38 deletions(-)
+ create mode 100644 modules/gui/qt/pixmaps/menu/juxt_chevron_right_light.svg
+ create mode 100644 modules/gui/qt/util/juxtmenutheme.cpp
+ create mode 100644 modules/gui/qt/util/juxtmenutheme.hpp
+
+diff --git a/modules/gui/qt/Makefile.am b/modules/gui/qt/Makefile.am
+index 774f3aac..d56ab0d3 100644
+--- a/modules/gui/qt/Makefile.am
++++ b/modules/gui/qt/Makefile.am
+@@ -360,6 +360,8 @@ libqt_plugin_la_SOURCES = \
+ 	util/vlcqtmessagehandler.hpp \
+ 	util/colorizedsvgicon.cpp \
+ 	util/colorizedsvgicon.hpp \
++	util/juxtmenutheme.cpp \
++	util/juxtmenutheme.hpp \
+ 	util/textureproviderobserver.cpp \
+ 	util/textureproviderobserver.hpp \
+ 	util/kirigamiwheelhandler.cpp \
+@@ -910,6 +912,7 @@ libqt_plugin_la_RES = \
+ 	pixmaps/menu/ic_fluent_arrow_eject.svg \
+ 	pixmaps/menu/exit.svg \
+ 	pixmaps/menu/juxt_chevron_right.svg \
++	pixmaps/menu/juxt_chevron_right_light.svg \
+ 	pixmaps/menu/juxt_add.svg \
+ 	pixmaps/menu/juxt_add_folder.svg \
+ 	pixmaps/menu/juxt_export.svg \
+diff --git a/modules/gui/qt/assets.qrc b/modules/gui/qt/assets.qrc
+index 3b18e6f8..429f1771 100644
+--- a/modules/gui/qt/assets.qrc
++++ b/modules/gui/qt/assets.qrc
+@@ -24,6 +24,7 @@
+         <file alias="ic_fluent_arrow_eject.svg">pixmaps/menu/ic_fluent_arrow_eject.svg</file>
+         <file alias="exit.svg">pixmaps/menu/exit.svg</file>
+         <file alias="juxt_chevron_right.svg">pixmaps/menu/juxt_chevron_right.svg</file>
++        <file alias="juxt_chevron_right_light.svg">pixmaps/menu/juxt_chevron_right_light.svg</file>
+         <file alias="juxt_add.svg">pixmaps/menu/juxt_add.svg</file>
+         <file alias="juxt_add_folder.svg">pixmaps/menu/juxt_add_folder.svg</file>
+         <file alias="juxt_export.svg">pixmaps/menu/juxt_export.svg</file>
+diff --git a/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml b/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml
+index be714dd1..291f6d4a 100644
+--- a/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml
++++ b/modules/gui/qt/dialogs/dialogs/qml/HotkeysWindow.qml
+@@ -192,7 +192,14 @@ FocusScope {
+         anchors.fill: parent
+         color: Qt.rgba(0, 0, 0, 0.5)
+ 
+-        TapHandler { onTapped: root.closed() }
++        // every button and the wheel, or they reach the player behind
++        MouseArea {
++            anchors.fill: parent
++            acceptedButtons: Qt.AllButtons
++            hoverEnabled: true
++            onWheel: (wheel) => wheel.accepted = true
++            onClicked: (mouse) => { if (mouse.button === Qt.LeftButton) root.closed() }
++        }
+     }
+ 
+     Rectangle {
+@@ -206,7 +213,11 @@ FocusScope {
+         color: theme.bg.primary
+         clip: true
+ 
+-        TapHandler { onTapped: root.capturing = "" }
++        MouseArea {
++            anchors.fill: parent
++            acceptedButtons: Qt.AllButtons
++            onClicked: root.capturing = ""
++        }
+ 
+         Widgets.DefaultShadow { }
+ 
+diff --git a/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml b/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml
+index 213e7cf2..6810997c 100644
+--- a/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml
++++ b/modules/gui/qt/dialogs/dialogs/qml/SettingsWindow.qml
+@@ -103,7 +103,14 @@ FocusScope {
+         anchors.fill: parent
+         color: Qt.rgba(0, 0, 0, 0.5)
+ 
+-        TapHandler { onTapped: root.closed() }
++        // every button and the wheel, or they reach the player behind
++        MouseArea {
++            anchors.fill: parent
++            acceptedButtons: Qt.AllButtons
++            hoverEnabled: true
++            onWheel: (wheel) => wheel.accepted = true
++            onClicked: (mouse) => { if (mouse.button === Qt.LeftButton) root.closed() }
++        }
+     }
+ 
+     Rectangle {
+@@ -117,7 +124,7 @@ FocusScope {
+         color: theme.bg.primary
+ 
+         // Swallow clicks so they don't reach the backdrop
+-        TapHandler {}
++        MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
+ 
+         Widgets.DefaultShadow { }
+ 
+diff --git a/modules/gui/qt/maininterface/interface_window_handler.cpp b/modules/gui/qt/maininterface/interface_window_handler.cpp
+index 310aa6a8..8d2c58fc 100644
+--- a/modules/gui/qt/maininterface/interface_window_handler.cpp
++++ b/modules/gui/qt/maininterface/interface_window_handler.cpp
+@@ -515,6 +515,15 @@ bool InterfaceWindowHandler::applyKeyEvent(QKeyEvent * event) const
+ 
+     QQuickItem * item = p_intf->p_compositor->activeFocusItem();
+ 
++    // Juxtopposed: a window over the player (settings, dialogs) gets its keys,
++    // also after a mouse click, which gives no visual focus: Escape closes it
++    // and Space does not pause the video behind it.
++    for (const QQuickItem * i = item; i; i = i->parentItem())
++    {
++        if (i->objectName() == QLatin1String("juxtOverlay"))
++            return false;
++    }
++
+     // NOTE: When the item has visual focus we let it handle the key. When the item does not
+     //       inherit from QQuickControl we have to declare the 'visualFocus' property ourselves.
+     if (item)
+diff --git a/modules/gui/qt/maininterface/qml/MainInterface.qml b/modules/gui/qt/maininterface/qml/MainInterface.qml
+index e2078c1e..ec7d5da5 100644
+--- a/modules/gui/qt/maininterface/qml/MainInterface.qml
++++ b/modules/gui/qt/maininterface/qml/MainInterface.qml
+@@ -345,12 +345,17 @@ Item {
+ 
+             active: false
+             focus: active
++            objectName: "juxtOverlay" // keys stay here, see InterfaceWindowHandler
+             source: "qrc:///qt/qml/VLC/Dialogs/SettingsWindow.qml"
+ 
+             Connections {
+                 target: DialogsProvider
+                 function onSettingsRequested() {
+                     settingsLoader.active = !settingsLoader.active
++                    if (settingsLoader.active)
++                        settingsLoader.forceActiveFocus()
++                    else
++                        viewLoader.forceActiveFocus()
+                 }
+             }
+ 
+@@ -373,6 +378,7 @@ Item {
+ 
+             active: false
+             focus: active
++            objectName: "juxtOverlay" // keys stay here, see InterfaceWindowHandler
+             source: "qrc:///qt/qml/VLC/Dialogs/NetworkStreamDialog.qml"
+ 
+             Connections {
+@@ -402,6 +408,7 @@ Item {
+ 
+             active: false
+             focus: active
++            objectName: "juxtOverlay" // keys stay here, see InterfaceWindowHandler
+             source: "qrc:///qt/qml/VLC/Dialogs/NewPlaylistDialog.qml"
+ 
+             Connections {
+@@ -431,6 +438,7 @@ Item {
+ 
+             active: false
+             focus: active
++            objectName: "juxtOverlay" // keys stay here, see InterfaceWindowHandler
+             source: "qrc:///qt/qml/VLC/Dialogs/AddSubtitlesDialog.qml"
+ 
+             Connections {
+@@ -460,6 +468,7 @@ Item {
+ 
+             active: false
+             focus: active
++            objectName: "juxtOverlay" // keys stay here, see InterfaceWindowHandler
+             source: "qrc:///qt/qml/VLC/Dialogs/Onboarding.qml"
+ 
+             Connections {
+@@ -490,6 +499,7 @@ Item {
+ 
+             active: false
+             focus: active
++            objectName: "juxtOverlay" // keys stay here, see InterfaceWindowHandler
+             source: "qrc:///qt/qml/VLC/Dialogs/HotkeysWindow.qml"
+ 
+             Connections {
+diff --git a/modules/gui/qt/menus/menus.cpp b/modules/gui/qt/menus/menus.cpp
+index f46da6f6..bf8fb8fe 100644
+--- a/modules/gui/qt/menus/menus.cpp
++++ b/modules/gui/qt/menus/menus.cpp
+@@ -36,6 +36,7 @@
+ #include <vlc_interface.h>
+ #include <vlc_actions.h>
+ 
++#include "util/juxtmenutheme.hpp"
+ #include "menus.hpp"
+ 
+ #include "maininterface/mainctx.hpp"                     /* View modifications */
+@@ -158,7 +159,7 @@ static QAction* addMPLStaticEntry( qt_intf_t *p_intf,
+ /* Juxtopposed: the two-tone (orange and gray) menu icons of the redesign */
+ static QIcon juxtIcon( const char *name )
+ {
+-    return QIcon( QStringLiteral( ":/menu/juxt_%1.svg" ).arg( QLatin1String( name ) ) );
++    return JuxtMenuTheme::icon( QLatin1String( name ) );
+ }
+ 
+ /* Juxtopposed: show the action's current VLC hotkey on the right of the entry */
+diff --git a/modules/gui/qt/menus/qml_menu_wrapper.cpp b/modules/gui/qt/menus/qml_menu_wrapper.cpp
+index d5047388..3992d8d1 100644
+--- a/modules/gui/qt/menus/qml_menu_wrapper.cpp
++++ b/modules/gui/qt/menus/qml_menu_wrapper.cpp
+@@ -15,6 +15,7 @@
+  * along with this program; if not, write to the Free Software
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+  *****************************************************************************/
++#include "util/juxtmenutheme.hpp"
+ #include "qml_menu_wrapper.hpp"
+ #include "menus.hpp"
+ #include "medialibrary/medialib.hpp"
+@@ -73,7 +74,7 @@ namespace
+ // Juxtopposed: the two-tone (orange and gray) menu icons of the redesign
+ static QIcon juxtMenuIcon(const char *name)
+ {
+-    return QIcon(QStringLiteral(":/menu/juxt_%1.svg").arg(QLatin1String(name)));
++    return JuxtMenuTheme::icon(QLatin1String(name));
+ }
+ 
+ void StringListMenu::popup(const QPoint &point, const QVariantList &stringList)
+@@ -95,7 +96,7 @@ void StringListMenu::popup(const QPoint &point, const QVariantList &stringList)
+         });
+         const QString icon = entry.value(QStringLiteral("icon")).toString();
+         if (!icon.isEmpty())
+-            action->setIcon(QIcon(QStringLiteral(":/menu/juxt_%1.svg").arg(icon)));
++            action->setIcon(JuxtMenuTheme::icon(icon));
+     }
+ 
+     m->popup(point);
+diff --git a/modules/gui/qt/meson.build b/modules/gui/qt/meson.build
+index 1f83873b..a2462bfc 100644
+--- a/modules/gui/qt/meson.build
++++ b/modules/gui/qt/meson.build
+@@ -514,6 +514,8 @@ qt_plugin_sources = files(
+     'util/vlcqtmessagehandler.hpp',
+     'util/colorizedsvgicon.cpp',
+     'util/colorizedsvgicon.hpp',
++    'util/juxtmenutheme.cpp',
++    'util/juxtmenutheme.hpp',
+     'util/kirigamiwheelhandler.cpp',
+     'util/kirigamiwheelhandler.hpp',
+     'util/textureproviderindirection.cpp',
+diff --git a/modules/gui/qt/pixmaps/menu/juxt_chevron_right_light.svg b/modules/gui/qt/pixmaps/menu/juxt_chevron_right_light.svg
+new file mode 100644
+index 00000000..854d602e
+--- /dev/null
++++ b/modules/gui/qt/pixmaps/menu/juxt_chevron_right_light.svg
+@@ -0,0 +1,3 @@
++<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
++<path d="M10 7L15 12L10 17" stroke="#3A3A3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
++</svg>
+diff --git a/modules/gui/qt/qt.cpp b/modules/gui/qt/qt.cpp
+index fd5d57e8..2289d32b 100644
+--- a/modules/gui/qt/qt.cpp
++++ b/modules/gui/qt/qt.cpp
+@@ -107,6 +107,8 @@ extern "C" char **environ;
+ #include "util/dismiss_popup_event_filter.hpp"
+ #include "maininterface/compositor.hpp"
+ #include "util/vlctick.hpp"
++#include "util/juxtmenutheme.hpp"
++#include "maininterface/mainctx.hpp"
+ #include "util/shared_input_item.hpp"
+ #include "util/model_recovery_agent.hpp"
+ #include "util/vlcqtmessagehandler.hpp"
+@@ -575,47 +577,65 @@ public:
+     }
+ };
+ 
+-// Juxtopposed: every context and main menu as a rounded dark card, 48px
+-// rows with muted text and dim separators (Figma "context menu" frames).
++// Juxtopposed: every context and main menu as a rounded card, 48px rows with
++// muted text and dim separators (Figma "context menu" frames), dark or light
++// with the theme; the light colors are those of the design's light player.
+ // The style is set on each menu as it is polished, so other widgets keep
+-// the platform style. On Windows the rounded corners and the border come
+-// from the window manager (Windows 11), which keeps the native shadow.
++// the platform style, and again if the theme changed since it was last open.
++// On Windows the rounded corners and the border come from the window manager
++// (Windows 11), which keeps the native shadow.
+ class JuxtMenuStyler : public QObject
+ {
+ public:
+-    explicit JuxtMenuStyler(QObject* parent) : QObject(parent) { }
++    JuxtMenuStyler(qt_intf_t* intf, QObject* parent) : QObject(parent), m_intf(intf) { }
+ 
+     bool eventFilter(QObject* object, QEvent* event) override
+     {
++        if (event->type() != QEvent::Polish && event->type() != QEvent::Show)
++            return false;
++
++        QMenu* menu = qobject_cast<QMenu*>(object);
++        if (!menu)
++            return false;
++
++        if (m_intf->p_mi)
++            JuxtMenuTheme::setScheme(m_intf->p_mi->getColorScheme()->currentScheme());
++        const bool dark = JuxtMenuTheme::isDark();
++
+ #ifdef _WIN32
+         if (event->type() == QEvent::Show)
+         {
+-            if (QMenu* menu = qobject_cast<QMenu*>(object))
+-            {
+-                const HWND hwnd = reinterpret_cast<HWND>(menu->winId());
+-                const DWORD cornerPreference = 2; // DWMWCP_ROUND
+-                const COLORREF borderColor = RGB(0x22, 0x22, 0x22);
+-                DwmSetWindowAttribute(hwnd, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */,
+-                                      &cornerPreference, sizeof(cornerPreference));
+-                DwmSetWindowAttribute(hwnd, 34 /* DWMWA_BORDER_COLOR */,
+-                                      &borderColor, sizeof(borderColor));
+-            }
+-            return false;
++            const HWND hwnd = reinterpret_cast<HWND>(menu->winId());
++            const DWORD cornerPreference = 2; // DWMWCP_ROUND
++            const COLORREF borderColor = dark ? RGB(0x22, 0x22, 0x22) : RGB(0xA3, 0xA3, 0xA2);
++            DwmSetWindowAttribute(hwnd, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */,
++                                  &cornerPreference, sizeof(cornerPreference));
++            DwmSetWindowAttribute(hwnd, 34 /* DWMWA_BORDER_COLOR */,
++                                  &borderColor, sizeof(borderColor));
+         }
+ #endif
+-        if (event->type() != QEvent::Polish)
+-            return false;
+ 
+-        QMenu* menu = qobject_cast<QMenu*>(object);
+-        if (!menu || !menu->styleSheet().isEmpty())
++        // a menu with a style sheet of its own keeps it
++        const QVariant styled = menu->property(styledDark);
++        if (styled.isValid() ? styled.toBool() == dark : !menu->styleSheet().isEmpty())
+             return false;
+ 
+-        menu->setStyleSheet(QStringLiteral(R"RAW(
++        menu->setProperty(styledDark, dark);
++        menu->setStyleSheet(styleSheet(dark));
++        return false;
++    }
++
++private:
++    static constexpr const char* styledDark = "juxtStyledDark";
++
++    static QString styleSheet(const bool dark)
++    {
++        QString sheet = QStringLiteral(R"RAW(
+             QMenu {
+-                background: #191919;
++                background: @background;
+                 border: none;
+                 padding: 4px;
+-                color: #969696;
++                color: @text;
+                 font-size: 14px;
+                 icon-size: 24px;
+             }
+@@ -626,29 +646,43 @@ public:
+                 background: transparent;
+             }
+             QMenu::item:selected {
+-                background: #262626;
+-                color: #C8C8C8;
++                background: @selectedBackground;
++                color: @selectedText;
+             }
+             QMenu::item:disabled {
+-                color: #404040;
++                color: @disabledText;
+             }
+             QMenu::icon {
+                 padding-left: 14px;
+             }
+             QMenu::right-arrow {
+-                image: url(:/menu/juxt_chevron_right.svg);
++                image: url(:/menu/@chevron.svg);
+                 width: 24px;
+                 height: 24px;
+                 right: 8px;
+             }
+             QMenu::separator {
+                 height: 1px;
+-                background: #222222;
++                background: @separator;
+                 margin: 0px 4px;
+             }
+-        )RAW"));
+-        return false;
++        )RAW");
++
++        const struct { const char* key; const char* dark; const char* light; } values[] = {
++            { "@background",         "#191919", "#C1C1C0" },
++            { "@text",               "#969696", "#2E2E2E" },
++            { "@selectedBackground", "#262626", "#ABABAA" },
++            { "@selectedText",       "#C8C8C8", "#161616" },
++            { "@disabledText",       "#404040", "#8C8C8C" },
++            { "@separator",          "#222222", "#A3A3A2" },
++            { "@chevron",            "juxt_chevron_right", "juxt_chevron_right_light" },
++        };
++        for (const auto& value : values)
++            sheet.replace(QLatin1String(value.key), QLatin1String(dark ? value.dark : value.light));
++        return sheet;
+     }
++
++    qt_intf_t* const m_intf;
+ };
+ 
+ /*****************************************************************************
+@@ -1563,7 +1597,7 @@ static void *Thread( void *obj )
+     }
+ #undef QTSTYLE_KEY
+ 
+-    app.installEventFilter( new JuxtMenuStyler( &app ) );
++    app.installEventFilter( new JuxtMenuStyler( p_intf, &app ) );
+ 
+     /* Launch */
+     app.exec();
+diff --git a/modules/gui/qt/style/systempalette.cpp b/modules/gui/qt/style/systempalette.cpp
+index f359077e..a49b1ab3 100644
+--- a/modules/gui/qt/style/systempalette.cpp
++++ b/modules/gui/qt/style/systempalette.cpp
+@@ -15,6 +15,7 @@
+  * along with this program; if not, write to the Free Software
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+  *****************************************************************************/
++#include "util/juxtmenutheme.hpp"
+ #include "systempalette.hpp"
+ #include <QGuiApplication>
+ #include <QPalette>
+@@ -401,6 +402,8 @@ void SystemPalette::updatePalette()
+     {
+     case ColorSchemeModel::System:
+         makeSystemPalette();
++        if (m_ctx)
++            JuxtMenuTheme::setSystemDark(m_isDark);
+         break;
+     case ColorSchemeModel::Day:
+         makeLightPalette();
+diff --git a/modules/gui/qt/util/juxtmenutheme.cpp b/modules/gui/qt/util/juxtmenutheme.cpp
+new file mode 100644
+index 00000000..73820bbe
+--- /dev/null
++++ b/modules/gui/qt/util/juxtmenutheme.cpp
+@@ -0,0 +1,103 @@
++/*****************************************************************************
++ * Copyright (C) 2026 VLC authors and VideoLAN
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 2 of the License, or
++ * ( at your option ) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
++ *****************************************************************************/
++#include "util/juxtmenutheme.hpp"
++
++#include <QIconEngine>
++#include <QPainter>
++#include <QPixmap>
++
++#include "util/colorizedsvgicon.hpp"
++
++// GUI thread only
++static bool systemDark = true;
++static bool menusDark = true;
++
++namespace
++{
++
++class MenuIconEngine : public QIconEngine
++{
++public:
++    MenuIconEngine(const QIcon &dark, const QIcon &light)
++        : m_dark(dark)
++        , m_light(light)
++    { }
++
++    void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state) override
++    {
++        current().paint(painter, rect, Qt::AlignCenter, mode, state);
++    }
++
++    QPixmap pixmap(const QSize &size, QIcon::Mode mode, QIcon::State state) override
++    {
++        // size is in device pixels already
++        return current().pixmap(size, 1.0, mode, state);
++    }
++
++    QSize actualSize(const QSize &size, QIcon::Mode mode, QIcon::State state) override
++    {
++        return current().actualSize(size, mode, state);
++    }
++
++    QIconEngine *clone() const override { return new MenuIconEngine(*this); }
++
++private:
++    const QIcon &current() const { return menusDark ? m_dark : m_light; }
++
++    QIcon m_dark;
++    QIcon m_light;
++};
++
++} // namespace
++
++void JuxtMenuTheme::setSystemDark(const bool dark)
++{
++    systemDark = dark;
++}
++
++void JuxtMenuTheme::setScheme(const ColorSchemeModel::ColorScheme scheme)
++{
++    switch (scheme)
++    {
++    case ColorSchemeModel::Day:
++        menusDark = false;
++        break;
++    case ColorSchemeModel::Night:
++        menusDark = true;
++        break;
++    default:
++        menusDark = systemDark;
++        break;
++    }
++}
++
++bool JuxtMenuTheme::isDark()
++{
++    return menusDark;
++}
++
++QIcon JuxtMenuTheme::icon(const QString &name)
++{
++    const QString file = QStringLiteral(":/menu/juxt_%1.svg").arg(name);
++    // the icons' gray and orange are too faint on the light menus
++    const ColorizedSvgIcon light(file, {}, {}, {}, {
++        { QStringLiteral("#8F8F8F"), QStringLiteral("#3A3A3A") },
++        { QStringLiteral("#AB6314"), QStringLiteral("#8F4F0C") },
++    });
++    return QIcon(new MenuIconEngine(QIcon(file), light));
++}
+diff --git a/modules/gui/qt/util/juxtmenutheme.hpp b/modules/gui/qt/util/juxtmenutheme.hpp
+new file mode 100644
+index 00000000..d47374b8
+--- /dev/null
++++ b/modules/gui/qt/util/juxtmenutheme.hpp
+@@ -0,0 +1,42 @@
++/*****************************************************************************
++ * Copyright (C) 2026 VLC authors and VideoLAN
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 2 of the License, or
++ * ( at your option ) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
++ *****************************************************************************/
++#ifndef JUXTMENUTHEME_HPP
++#define JUXTMENUTHEME_HPP
++
++#include <QIcon>
++#include <QString>
++
++#include "util/color_scheme_model.hpp"
++
++// Juxtopposed: whether the native menus are dark or light, and their two-tone
++// icons, which follow it
++namespace JuxtMenuTheme
++{
++    // What "System" came out as in the window's own palette (see SystemPalette)
++    void setSystemDark(bool dark);
++
++    // Called as a menu opens: the theme the menus and their icons use from now
++    void setScheme(ColorSchemeModel::ColorScheme scheme);
++    bool isDark();
++
++    // ":/menu/juxt_<name>.svg". It picks its colors when it is drawn, so that a
++    // menu kept for the whole session does not hold on to those of another theme
++    QIcon icon(const QString &name);
++}
++
++#endif // JUXTMENUTHEME_HPP
+-- 
+2.45.0.windows.1
+
